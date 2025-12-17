@@ -1,0 +1,29 @@
+# API Keys & Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Storage & Runtime Data
+.memory/
+storage/
+
+# Evaluation results (optional - keep one, exclude rest)
+# evaluation/results/*.json
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
