@@ -1,0 +1,345 @@
+{
+  "timestamp": "20251220_154705",
+  "summary": {
+    "total_tests": 12,
+    "passed": 12,
+    "failed": 0,
+    "pass_rate": 100.0,
+    "average_scores": {
+      "answer_correctness": 0.85,
+      "context_relevancy": 1.0,
+      "context_recall": 0.725,
+      "overall": 0.858
+    },
+    "by_query_type": {
+      "needle": {
+        "total": 7,
+        "passed": 7,
+        "avg_correctness": 0.9857142857142858,
+        "avg_relevancy": 1.0,
+        "avg_recall": 0.7571428571428571,
+        "avg_overall": 0.9142857142857144,
+        "pass_rate": 100.0
+      },
+      "summary": {
+        "total": 5,
+        "passed": 5,
+        "avg_correctness": 0.6599999999999999,
+        "avg_relevancy": 1.0,
+        "avg_recall": 0.6799999999999999,
+        "avg_overall": 0.78,
+        "pass_rate": 100.0
+      }
+    },
+    "by_difficulty": {
+      "easy": {
+        "total": 4,
+        "passed": 4,
+        "avg_overall": 0.8416666666666667,
+        "pass_rate": 100.0
+      },
+      "medium": {
+        "total": 7,
+        "passed": 7,
+        "avg_overall": 0.8809523809523812,
+        "pass_rate": 100.0
+      },
+      "hard": {
+        "total": 1,
+        "passed": 1,
+        "avg_overall": 0.7666666666666666,
+        "pass_rate": 100.0
+      }
+    }
+  },
+  "individual_results": [
+    {
+      "query": "What was the exact odometer reading?",
+      "query_type": "needle",
+      "difficulty": "easy",
+      "agent_used": "NeedleAgent",
+      "system_answer": "The exact odometer reading was 47,832 miles.",
+      "ground_truth": "47,832 miles",
+      "overall_score": 1.0,
+      "passed": true,
+      "metrics": {
+        "answer_correctness": {
+          "score": 1.0,
+          "explanation": "The system's answer perfectly matches the ground truth answer. The exact odometer reading of \"47,832 miles\" is correctly stated with no factual errors or omissions."
+        },
+        "context_relevancy": {
+          "score": 1.0,
+          "explanation": "The query \"What was the exact odometer reading?\" is a specific factual query that requires retrieving an exact value. The NeedleAgent is the correct agent for handling such queries, as it is designed to find specific details using a hierarchical index with vector search on small chunks. Therefore, the routing is perfect."
+        },
+        "context_recall": {
+          "score": 1.0,
+          "explanation": "The system successfully retrieved the exact information needed to answer the query. The specific detail, \"47,832 miles,\" matches the ground truth perfectly, indicating that the system found the precise \"needle\" in the document. There is no irrelevant information in the system's answer, making it a perfect retrieval."
+        }
+      }
+    },
+    {
+      "query": "What paint code was used for the repairs?",
+      "query_type": "needle",
+      "difficulty": "medium",
+      "agent_used": "NeedleAgent",
+      "system_answer": "The paint code used for the repairs was OEM Honda Crystal Black Pearl (paint code NH-731P), which required a tri-coat application process.",
+      "ground_truth": "NH-731P (Crystal Black Pearl)",
+      "overall_score": 0.9666666666666667,
+      "passed": true,
+      "metrics": {
+        "answer_correctness": {
+          "score": 0.9,
+          "explanation": "The system's answer is factually correct and includes the paint code \"NH-731P\" and the color \"Crystal Black Pearl,\" which matches the ground truth. The additional information about the paint being OEM Honda and requiring a tri-coat application process is extra detail that does not detract from the correctness of the core facts. The minor wording difference does not affect the factual accuracy, hence the score of 0.9."
+        },
+        "context_relevancy": {
+          "score": 1.0,
+          "explanation": "The query \"What paint code was used for the repairs?\" is a specific factual query seeking an exact value, which is precisely the type of query the NeedleAgent is designed to handle. Therefore, the correct agent was used, resulting in perfect routing."
+        },
+        "context_recall": {
+          "score": 1.0,
+          "explanation": "The system retrieved the exact information needed, including the specific paint code \"NH-731P (Crystal Black Pearl)\" as mentioned in the ground truth. The answer is precise and directly relevant to the query, with no extraneous information that detracts from the accuracy."
+        }
+      }
+    },
+    {
+      "query": "What is the witness David Thompson's address?",
+      "query_type": "needle",
+      "difficulty": "medium",
+      "agent_used": "NeedleAgent",
+      "system_answer": "David Thompson's address is 892 Pine Street, Springfield, IL 62704.",
+      "ground_truth": "892 Pine Street, Springfield, IL 62704",
+      "overall_score": 1.0,
+      "passed": true,
+      "metrics": {
+        "answer_correctness": {
+          "score": 1.0,
+          "explanation": "The SYSTEM'S ANSWER perfectly matches the GROUND TRUTH. All facts, including the address and city, are correct and complete with no discrepancies."
+        },
+        "context_relevancy": {
+          "score": 1.0,
+          "explanation": "The query \"What is the witness David Thompson's address?\" is a specific factual query seeking an exact value. The NeedleAgent is the correct agent for handling such queries, as it is designed to retrieve specific details using a hierarchical index with vector search on small chunks. Therefore, the routing is perfect."
+        },
+        "context_recall": {
+          "score": 1.0,
+          "explanation": "The system retrieved the exact information needed to answer the query. The address provided in the system's answer matches the ground truth perfectly, and the relevant detail was found within the retrieved chunks. The specific detail being asked for, David Thompson's address, was precisely identified without any irrelevant information affecting the clarity of the answer."
+        }
+      }
+    },
+    {
+      "query": "What was the patient's resting heart rate during physical therapy?",
+      "query_type": "needle",
+      "difficulty": "hard",
+      "agent_used": "NeedleAgent",
+      "system_answer": "68 BPM",
+      "ground_truth": "68 BPM",
+      "overall_score": 0.7666666666666666,
+      "passed": true,
+      "metrics": {
+        "answer_correctness": {
+          "score": 1.0,
+          "explanation": "The system's answer of \"68 BPM\" perfectly matches the ground truth answer of \"68 BPM.\" All facts are correct and complete, with no discrepancies or missing information."
+        },
+        "context_relevancy": {
+          "score": 1.0,
+          "explanation": "The query \"What was the patient's resting heart rate during physical therapy?\" is a specific factual query seeking an exact value. The NeedleAgent is the correct agent for handling such queries, as it is designed to retrieve specific details using a hierarchical index with vector search on small chunks. Therefore, the routing is perfect for this query type."
+        },
+        "context_recall": {
+          "score": 0.3,
+          "explanation": "The system provided the correct answer, \"68 BPM,\" but the retrieved chunks do not contain any information about the patient's resting heart rate during physical therapy. The chunks provided are mostly irrelevant to the query, as they focus on other aspects of the patient's physical therapy and medical examination details. The specific detail needed was not found in the retrieved information, indicating a failure to retrieve the right \"needle\" from the document."
+        }
+      }
+    },
+    {
+      "query": "What was the subrogation recovery amount?",
+      "query_type": "needle",
+      "difficulty": "medium",
+      "agent_used": "NeedleAgent",
+      "system_answer": "The subrogation recovery amount was $10,112.63.",
+      "ground_truth": "$10,112.63",
+      "overall_score": 1.0,
+      "passed": true,
+      "metrics": {
+        "answer_correctness": {
+          "score": 1.0,
+          "explanation": "The SYSTEM'S ANSWER matches the GROUND TRUTH perfectly. The subrogation recovery amount of $10,112.63 is stated correctly and completely, with no factual discrepancies."
+        },
+        "context_relevancy": {
+          "score": 1.0,
+          "explanation": "The query \"What was the subrogation recovery amount?\" is a specific factual query seeking an exact value. The NeedleAgent is the correct agent for handling such queries, as it is designed to retrieve specific details using a hierarchical index with vector search on small chunks. Therefore, the routing is perfect."
+        },
+        "context_recall": {
+          "score": 1.0,
+          "explanation": "The system retrieved the exact information needed, which is the subrogation recovery amount of $10,112.63. The retrieved chunks are relevant to the query, and the system successfully identified and presented the precise detail from the document. There is no irrelevant information included, making this a perfect retrieval for a needle-in-haystack query."
+        }
+      }
+    },
+    {
+      "query": "What type of insurance coverage did the policy include?",
+      "query_type": "needle",
+      "difficulty": "medium",
+      "agent_used": "NeedleAgent",
+      "system_answer": "Full Coverage (Collision, Comprehensive, Liability)",
+      "ground_truth": "Full Coverage (Collision, Comprehensive, Liability)",
+      "overall_score": 1.0,
+      "passed": true,
+      "metrics": {
+        "answer_correctness": {
+          "score": 1.0,
+          "explanation": "The SYSTEM'S ANSWER perfectly matches the GROUND TRUTH answer. Both include the same types of insurance coverage: Collision, Comprehensive, and Liability. There are no factual discrepancies or missing information."
+        },
+        "context_relevancy": {
+          "score": 1.0,
+          "explanation": "The query \"What type of insurance coverage did the policy include?\" is a specific factual query that requires retrieving exact details about the insurance policy. The NeedleAgent is the correct agent for handling such queries, as it is designed to find specific information using a hierarchical index with vector search on small chunks. Therefore, the routing is perfect."
+        },
+        "context_recall": {
+          "score": 1.0,
+          "explanation": "The system retrieved the exact information needed to answer the query. The user's query asked for the type of insurance coverage included in the policy, and the system's answer matched the ground truth perfectly by providing \"Full Coverage (Collision, Comprehensive, Liability).\" The retrieved information was precise and directly relevant to the query, indicating that the system successfully found the correct \"needle\" in the document."
+        }
+      }
+    },
+    {
+      "query": "What was the license plate of the insured vehicle?",
+      "query_type": "needle",
+      "difficulty": "easy",
+      "agent_used": "NeedleAgent",
+      "system_answer": "IL ABC-1234",
+      "ground_truth": "IL ABC-1234",
+      "overall_score": 0.6666666666666666,
+      "passed": true,
+      "metrics": {
+        "answer_correctness": {
+          "score": 1.0,
+          "explanation": "The system's answer \"IL ABC-1234\" perfectly matches the ground truth answer \"IL ABC-1234\" with no differences in wording or factual content."
+        },
+        "context_relevancy": {
+          "score": 1.0,
+          "explanation": "The query \"What was the license plate of the insured vehicle?\" is a specific factual query seeking an exact value. The NeedleAgent is designed to handle such queries by retrieving precise details from the data. Therefore, the correct agent was used, resulting in perfect routing."
+        },
+        "context_recall": {
+          "score": 0.0,
+          "explanation": "The system's answer \"IL ABC-1234\" matches the ground truth exactly, indicating that it found the specific detail being asked for. However, none of the retrieved chunks contain this information. Therefore, the system did not retrieve the correct \"needle\" from the document, resulting in a score of 0.0."
+        }
+      }
+    },
+    {
+      "query": "Summarize this insurance claim",
+      "query_type": "summary",
+      "difficulty": "easy",
+      "agent_used": "SummaryAgent",
+      "system_answer": "The insurance claim (CLM-2024-089453) was filed by Jennifer Marie Martinez on October 15, 2024, after a collision at the intersection of Maple Street and Oak Avenue caused by third-party driver Michael Johnson failing to stop at a stop sign. The claim involved significant damage to Martinez's 2019 Honda Accord, leading to medical expenses of $2,847.50 and vehicle repairs estimated at $8,847.63. Adjuster Robert Chen managed the case, with physical therapy sessions starting on October 21 and repairs commencing on October 25. The claim was closed and marked \"PAID IN FULL\" on November 12, 2024, after successful negotiations with State Farm, resulting in a total subrogation recovery of $12,960.13, with the insured's $500 deductible refunded.",
+      "ground_truth": "Auto insurance claim for collision on October 15, 2024 involving Jennifer Martinez. Third-party liability. Vehicle repairs cost $8,847.63, medical treatment $2,847.50, rental car $765. Total claim $12,460.13. Full subrogation recovery achieved. Claim closed November 12, 2024.",
+      "overall_score": 0.8333333333333334,
+      "passed": true,
+      "metrics": {
+        "answer_correctness": {
+          "score": 0.7,
+          "explanation": "The system's answer is mostly correct but contains some factual discrepancies and omissions. It accurately captures the date of the incident, the parties involved, the vehicle repair costs, and the medical expenses. However, it incorrectly states the total subrogation recovery amount as $12,960.13 instead of $12,460.13 and omits the rental car cost of $765. Additionally, the system's answer includes extra details not present in the ground truth, such as the name of the adjuster and the start dates for physical therapy and repairs, which are not necessary for the core summary. Overall, the core facts are correct, but there are minor factual gaps and discrepancies."
+        },
+        "context_relevancy": {
+          "score": 1.0,
+          "explanation": "The query \"Summarize this insurance claim\" is a high-level overview request, which is perfectly suited for the SummaryAgent. The SummaryAgent is designed to handle summary queries, making it the correct and optimal choice for this type of query."
+        },
+        "context_recall": {
+          "score": 0.8,
+          "explanation": "The system's answer covers most of the key aspects from the ground truth. It includes the date of the collision, the parties involved, the costs for vehicle repairs and medical treatment, and the claim closure date. However, it mentions a slightly different total subrogation recovery amount ($12,960.13 instead of $12,460.13) and includes additional details not present in the ground truth, such as the location of the collision, the name of the third-party driver, and the adjuster's name. The overall narrative is mostly complete, but the discrepancy in the total amount and the inclusion of extra details slightly detract from perfect coverage."
+        }
+      }
+    },
+    {
+      "query": "What was the timeline of major events?",
+      "query_type": "summary",
+      "difficulty": "medium",
+      "agent_used": "SummaryAgent",
+      "system_answer": "The collision occurred on October 15, 2024, at 14:47:23 at the intersection of Maple Street and Oak Avenue. The claim was filed on the same day, with physical therapy sessions starting on October 21 and vehicle repairs commencing on October 25. The claim was officially closed and marked \"PAID IN FULL\" on November 12, 2024, after successful negotiations with State Farm. The insured's $500 deductible was refunded shortly after the claim closure.",
+      "ground_truth": "October 15: Accident occurred, claim filed. October 17: Vehicle inspected. October 21: Repairs authorized. October 25: Repairs began. October 31: Repairs completed. November 1: Vehicle returned to insured. November 8: Subrogation successful. November 12: Claim closed.",
+      "overall_score": 0.7000000000000001,
+      "passed": true,
+      "metrics": {
+        "answer_correctness": {
+          "score": 0.5,
+          "explanation": "The system's answer includes some correct information but also contains several discrepancies and omissions compared to the ground truth. The date of the accident and claim filing (October 15) matches, but the system's answer omits the vehicle inspection on October 17 and the authorization of repairs on October 21. The system incorrectly states that physical therapy sessions started on October 21, which is not mentioned in the ground truth. The start date for repairs (October 25) is correct, but the completion date (October 31) and the return of the vehicle (November 1) are missing. The system's answer also fails to mention the successful subrogation on November 8. The claim closure date (November 12) is correct, but the system adds information about negotiations with State Farm and a deductible refund, which are not present in the ground truth. Overall, the system's answer is partially correct but contains errors and lacks several key details."
+        },
+        "context_relevancy": {
+          "score": 1.0,
+          "explanation": "The query \"What was the timeline of major events?\" is a high-level overview query that seeks a summary of events, making the SummaryAgent the correct choice. The SummaryAgent is specifically designed to handle such queries by providing timelines and summaries, ensuring perfect routing for this query type."
+        },
+        "context_recall": {
+          "score": 0.6,
+          "explanation": "The system's answer covers some of the key aspects from the ground truth but misses several important details. It correctly mentions the accident and claim filing on October 15, the start of vehicle repairs on October 25, and the claim closure on November 12. However, it omits the vehicle inspection on October 17, the authorization of repairs on October 21, the completion of repairs on October 31, the return of the vehicle on November 1, and the successful subrogation on November 8. Additionally, it includes irrelevant details about physical therapy and deductible refund, which are not part of the ground truth timeline. Overall, the answer covers the main points but lacks several key events, resulting in an acceptable score."
+        }
+      }
+    },
+    {
+      "query": "What was the final outcome of the claim?",
+      "query_type": "summary",
+      "difficulty": "easy",
+      "agent_used": "SummaryAgent",
+      "system_answer": "The final outcome of the claim was that it was officially closed and marked as \"PAID IN FULL\" on November 12, 2024, after successful negotiations with State Farm. The insured's $500 deductible was refunded shortly thereafter.",
+      "ground_truth": "Claim was successfully closed with full payment of $12,460.13. Complete subrogation recovery from third-party insurer (State Farm). Insured's $500 deductible was refunded. No net cost to the insurance company.",
+      "overall_score": 0.8666666666666667,
+      "passed": true,
+      "metrics": {
+        "answer_correctness": {
+          "score": 0.8,
+          "explanation": "The system's answer correctly states that the claim was closed and marked as \"PAID IN FULL\" and mentions the refund of the insured's $500 deductible. It also correctly identifies State Farm as the third-party insurer involved. However, it omits the specific payment amount of $12,460.13 and the detail about complete subrogation recovery, as well as the fact that there was no net cost to the insurance company. These omissions result in a score of 0.8, as the core facts are correct but some small details are missing."
+        },
+        "context_relevancy": {
+          "score": 1.0,
+          "explanation": "The query \"What was the final outcome of the claim?\" is a high-level overview query that seeks a summary of the claim's resolution. The SummaryAgent is the correct agent for handling such queries, as it is designed to provide summaries and outcomes. Therefore, the routing is perfect."
+        },
+        "context_recall": {
+          "score": 0.8,
+          "explanation": "The system's answer covers most of the key aspects from the ground truth. It mentions that the claim was closed and marked as \"PAID IN FULL,\" and that the insured's $500 deductible was refunded. However, it omits the specific payment amount of $12,460.13, the complete subrogation recovery from State Farm, and the fact that there was no net cost to the insurance company. These omissions prevent a perfect score, but the answer still captures the majority of the key points."
+        }
+      }
+    },
+    {
+      "query": "Who were the main parties involved in this claim?",
+      "query_type": "summary",
+      "difficulty": "medium",
+      "agent_used": "SummaryAgent",
+      "system_answer": "The main parties involved in this claim were Jennifer Marie Martinez, the insured party, and third-party driver Michael Johnson.",
+      "ground_truth": "Insured: Jennifer Martinez. At-fault driver: Michael Johnson. Adjuster: Robert Chen. Third-party insurer: State Farm (adjuster Lisa Wang). Witness: David Thompson. Medical provider: Dr. Patricia Nguyen.",
+      "overall_score": 0.6333333333333334,
+      "passed": true,
+      "metrics": {
+        "answer_correctness": {
+          "score": 0.6,
+          "explanation": "The system's answer correctly identifies two of the main parties involved: Jennifer Marie Martinez and Michael Johnson. However, it omits several other key parties mentioned in the ground truth, such as the adjuster Robert Chen, the third-party insurer State Farm and its adjuster Lisa Wang, the witness David Thompson, and the medical provider Dr. Patricia Nguyen. The core facts about the insured and the at-fault driver are correct, but the answer is incomplete, missing significant details about other involved parties."
+        },
+        "context_relevancy": {
+          "score": 1.0,
+          "explanation": "The query \"Who were the main parties involved in this claim?\" is a high-level overview query that seeks a summary of the main parties involved. The SummaryAgent is the correct agent for handling such summary-type queries, making it a perfect routing decision."
+        },
+        "context_recall": {
+          "score": 0.3,
+          "explanation": "The system's answer only mentions two of the key parties involved: Jennifer Marie Martinez, the insured party, and Michael Johnson, the at-fault driver. It fails to mention the adjuster Robert Chen, the third-party insurer State Farm and its adjuster Lisa Wang, the witness David Thompson, and the medical provider Dr. Patricia Nguyen. This coverage is very limited, addressing only a few points from the ground truth."
+        }
+      }
+    },
+    {
+      "query": "Explain what led to the claim and how it was handled",
+      "query_type": "summary",
+      "difficulty": "medium",
+      "agent_used": "SummaryAgent",
+      "system_answer": "A collision occurred at the intersection of Maple Street and Oak Avenue on October 15, 2024, when a third-party driver failed to stop at a stop sign, resulting in significant damage to Jennifer Marie Martinez's 2019 Honda Accord. Following the incident, a claim (CLM-2024-089453) was promptly filed, and adjuster Robert Chen was assigned to the case. The claim process involved thorough investigations, including vehicle inspections and medical evaluations. Martinez began physical therapy sessions on October 21, with total medical expenses amounting to $2,847.50 and vehicle repairs estimated at $8,847.63. The claim was successfully negotiated with State Farm, resulting in a total subrogation recovery of $12,960.13. The claim was officially closed and marked \"PAID IN FULL\" on November 12, 2024, with the insured's $500 deductible refunded shortly thereafter.",
+      "ground_truth": "The claim originated from a side-impact collision on October 15, 2024, when Michael Johnson (third-party driver) failed to stop at a stop sign and struck Jennifer Martinez's vehicle at the intersection of Maple Street and Oak Avenue. Martinez had the right of way while making a left turn. Johnson was cited for failure to yield (IL Traffic Code 625 ILCS 5/11-904). The claim was handled through: immediate filing via mobile app, vehicle inspection (Oct 17), repair authorization (Oct 21), repairs completed (Oct 31), medical treatment coordination (8 PT sessions), and successful subrogation recovery from State Farm. Total claim value $12,460.13 was fully recovered. Claim closed November 12, 2024 with excellent quality rating.",
+      "overall_score": 0.8666666666666667,
+      "passed": true,
+      "metrics": {
+        "answer_correctness": {
+          "score": 0.7,
+          "explanation": "The SYSTEM'S ANSWER is mostly correct but contains some factual discrepancies and omissions. Both answers agree on the date and location of the collision, the involvement of a third-party driver, and the claim's closure date. However, the SYSTEM'S ANSWER incorrectly identifies the third-party driver as \"a third-party driver\" instead of \"Michael Johnson\" and omits the citation for failure to yield. The SYSTEM'S ANSWER provides more detail on the medical expenses and vehicle repair costs, but it incorrectly states the total subrogation recovery amount as $12,960.13 instead of $12,460.13. Additionally, the SYSTEM'S ANSWER does not mention the repair authorization date, completion date, or the quality rating of the claim handling. These discrepancies and omissions result in a score of 0.7."
+        },
+        "context_relevancy": {
+          "score": 1.0,
+          "explanation": "The query asks for an explanation of what led to the claim and how it was handled, which requires a high-level overview. The SummaryAgent is the correct agent for handling summary-type queries, making it the perfect choice for this query."
+        },
+        "context_recall": {
+          "score": 0.9,
+          "explanation": "The system's answer covers all major points from the ground truth, including the date and location of the collision, the failure of the third-party driver to stop at a stop sign, and the subsequent claim process. It mentions the filing of the claim, vehicle inspections, medical evaluations, and the successful subrogation recovery. Key dates and amounts are included, such as the start of physical therapy sessions and the total subrogation recovery. However, it misses some minor details, such as the specific traffic code citation, the exact number of physical therapy sessions, and the repair authorization date. Overall, the narrative is complete and accurate, with only minor details missing."
+        }
+      }
+    }
+  ]
+}

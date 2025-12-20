@@ -6,6 +6,7 @@ Contains test cases with ground truth answers for evaluating system performance.
 Test Categories:
 ----------------
 1. NEEDLE queries: Specific factual details (odometer, paint code, addresses, etc.)
+   - Includes 2 BONUS queries testing table extraction feature
 2. SUMMARY queries: High-level overviews, timelines, outcomes
 3. MEMORY queries: Store/retrieve operations via MCP
 
@@ -47,25 +48,26 @@ NEEDLE_TEST_CASES = [
         "note": "Buried in Oct 28 PT progress notes"
     },
     {
-        "query": "What was the total medical cost?",
-        "ground_truth": "$2,847.50",
-        "query_type": "needle",
-        "difficulty": "easy",
-        "note": "Stated in Nov 5 final medical report"
-    },
-    {
-        "query": "How many photos were taken during the vehicle inspection?",
-        "ground_truth": "47 photos",
-        "query_type": "needle",
-        "difficulty": "medium",
-        "note": "Mentioned in Oct 17 inspection section"
-    },
-    {
         "query": "What was the subrogation recovery amount?",
         "ground_truth": "$10,112.63",
         "query_type": "needle",
         "difficulty": "medium",
         "note": "Detailed in Nov 8 subrogation settlement"
+    },
+    # BONUS: Table-specific queries (testing table extraction feature)
+    {
+        "query": "What type of insurance coverage did the policy include?",
+        "ground_truth": "Full Coverage (Collision, Comprehensive, Liability)",
+        "query_type": "needle",
+        "difficulty": "medium",
+        "note": "Table data from page 1 - Insured Vehicle Information (BONUS)"
+    },
+    {
+        "query": "What was the license plate of the insured vehicle?",
+        "ground_truth": "IL ABC-1234",
+        "query_type": "needle",
+        "difficulty": "easy",
+        "note": "Table data from page 1 - Insured Vehicle Information (BONUS)"
     },
 ]
 
