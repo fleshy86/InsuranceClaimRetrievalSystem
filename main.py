@@ -57,7 +57,7 @@ class InsuranceClaimSystem:
     Main orchestrator for the insurance claim retrieval system.
     """
     
-    def __init__(self, auto_build_indexes: bool = True, pdf_path: str = "insurance_claim_timeline.pdf"):
+    def __init__(self, auto_build_indexes: bool = True, pdf_path: str = "insuranceClaimTimeline.pdf"):
         """
         Initialize the complete system.
         
@@ -495,8 +495,8 @@ def main():
     parser.add_argument(
         "--pdf",
         type=str,
-        default="insurance_claim_timeline.pdf",
-        help="Path to PDF file for building indexes (default: insurance_claim_timeline.pdf)"
+        default="insuranceClaimTimeline.pdf",
+        help="Path to PDF file for building indexes (default: insuranceClaimTimeline.pdf)"
     )
     
     args = parser.parse_args()

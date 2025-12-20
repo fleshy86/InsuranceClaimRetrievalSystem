@@ -263,7 +263,7 @@ if __name__ == "__main__":
         else:
             print("\n[Step 1/3] Generating new summaries...")
             # Load document
-            pdf_path = "insurance_claim_timeline.pdf"
+            pdf_path = "insuranceClaimTimeline.pdf"
             loader = DocumentLoader(pdf_path)
             documents = loader.load()
             

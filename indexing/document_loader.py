@@ -222,7 +222,7 @@ if __name__ == "__main__":
     print("="*70)
     
     # Test loading the insurance claim PDF
-    pdf_path = "../insurance_claim_timeline.pdf"
+    pdf_path = "../insuranceClaimTimeline.pdf"
     
     try:
         # Test 1: Load with table extraction enabled

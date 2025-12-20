@@ -199,8 +199,8 @@ def main():
     parser.add_argument(
         "--pdf",
         type=str,
-        default="insurance_claim_timeline.pdf",
-        help="Path to insurance claim PDF file (default: insurance_claim_timeline.pdf)"
+        default="insuranceClaimTimeline.pdf",
+        help="Path to insurance claim PDF file (default: insuranceClaimTimeline.pdf)"
     )
     parser.add_argument(
         "--force",

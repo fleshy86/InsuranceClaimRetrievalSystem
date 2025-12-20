@@ -329,7 +329,7 @@ if __name__ == "__main__":
     try:
         # Step 1: Load document
         print("\n[Step 1/2] Loading document...")
-        pdf_path = "../insurance_claim_timeline.pdf"
+        pdf_path = "../insuranceClaimTimeline.pdf"
         loader = DocumentLoader(pdf_path)
         documents = loader.load()
         

@@ -256,7 +256,7 @@ The insurance claim document is organized in a natural hierarchy:
 ```
 Claim (CLM-2024-089453)
     ↓
-Document (insurance_claim_timeline.pdf)
+Document (insuranceClaimTimeline.pdf)
     ↓
 Sections (Initial Report, Timeline, Medical Records, etc.)
     ↓
