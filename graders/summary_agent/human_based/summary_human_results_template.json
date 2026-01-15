@@ -1,0 +1,122 @@
+{
+  "evaluation_info": {
+    "agent": "summary",
+    "grader_type": "human",
+    "evaluator": "[Your Name]",
+    "evaluation_date": "[YYYY-MM-DD]",
+    "total_queries": 5,
+    "pass_threshold": 3.0,
+    "notes": "Manual evaluation of Summary Agent's summary quality and synthesis capabilities"
+  },
+  "query_results": [
+    {
+      "query_id": "SUMMARY-HUMAN-001",
+      "query": "Summarize this insurance claim",
+      "answer": "[Paste Summary Agent's answer here]",
+      "scores": {
+        "comprehensiveness": 0.0,
+        "accuracy": 0.0,
+        "coherence": 0.0,
+        "conciseness": 0.0
+      },
+      "average_score": 0.0,
+      "passed": false,
+      "comments": "[Your evaluation notes]"
+    },
+    {
+      "query_id": "SUMMARY-HUMAN-002",
+      "query": "What made this claim successful?",
+      "answer": "[Paste Summary Agent's answer here]",
+      "scores": {
+        "comprehensiveness": 0.0,
+        "accuracy": 0.0,
+        "coherence": 0.0,
+        "conciseness": 0.0
+      },
+      "average_score": 0.0,
+      "passed": false,
+      "comments": "[Your evaluation notes - does it show insight?]"
+    },
+    {
+      "query_id": "SUMMARY-HUMAN-003",
+      "query": "Give me a brief summary - just the essential facts",
+      "answer": "[Paste Summary Agent's answer here]",
+      "scores": {
+        "comprehensiveness": 0.0,
+        "accuracy": 0.0,
+        "coherence": 0.0,
+        "conciseness": 0.0
+      },
+      "average_score": 0.0,
+      "passed": false,
+      "comments": "[Is it truly brief as requested?]"
+    },
+    {
+      "query_id": "SUMMARY-HUMAN-004",
+      "query": "How did this claim go from start to finish, and what were the main challenges?",
+      "answer": "[Paste Summary Agent's answer here]",
+      "scores": {
+        "comprehensiveness": 0.0,
+        "accuracy": 0.0,
+        "coherence": 0.0,
+        "conciseness": 0.0
+      },
+      "average_score": 0.0,
+      "passed": false,
+      "comments": "[Does it handle both parts of compound query well?]"
+    },
+    {
+      "query_id": "SUMMARY-HUMAN-005",
+      "query": "If you had to explain this claim to someone in 30 seconds, what would you say?",
+      "answer": "[Paste Summary Agent's answer here]",
+      "scores": {
+        "comprehensiveness": 0.0,
+        "accuracy": 0.0,
+        "coherence": 0.0,
+        "conciseness": 0.0
+      },
+      "average_score": 0.0,
+      "passed": false,
+      "comments": "[Would this work as a 30-second explanation?]"
+    }
+  ],
+  "overall_results": {
+    "total_passed": 0,
+    "total_failed": 5,
+    "pass_rate_percentage": 0.0,
+    "average_score_all_queries": 0.0,
+    "score_breakdown": {
+      "comprehensiveness": 0.0,
+      "accuracy": 0.0,
+      "coherence": 0.0,
+      "conciseness": 0.0
+    }
+  },
+  "comparison_with_automated": {
+    "model_based": {
+      "pass_rate": "100% (15/15)",
+      "average_score": 0.893,
+      "comprehensiveness": 0.807,
+      "accuracy": 0.967,
+      "coherence": 0.940,
+      "conciseness": 0.860,
+      "notes": "Model-based evaluation showed excellent performance across all criteria"
+    }
+  },
+  "evaluator_assessment": {
+    "key_strengths": [
+      "[List 2-3 strengths you observed]"
+    ],
+    "areas_for_improvement": [
+      "[List 2-3 areas needing improvement]"
+    ],
+    "overall_comments": "[Your overall assessment of Summary Agent's performance]",
+    "time_spent_minutes": 0
+  },
+  "instructions": {
+    "how_to_score": "Use 1-5 scale (see summary_human_rubric.md)",
+    "how_to_convert": "Convert 1-5 scores to 0.0-1.0 by dividing by 5 (e.g., 4/5 = 0.8)",
+    "pass_threshold": "Average score ≥ 3.0 (or 0.6 when converted to 0-1 scale)",
+    "how_to_calculate": "Average = (comprehensiveness + accuracy + coherence + conciseness) / 4"
+  }
+}

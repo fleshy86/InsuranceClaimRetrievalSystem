@@ -1,0 +1,369 @@
+{
+  "test_suite_name": "Summary Agent - Model-Based Evaluation",
+  "total_queries": 15,
+  "distribution": {
+    "reused_from_manager": 8,
+    "new": 7
+  },
+  "evaluation_method": "model_based",
+  "judge_model": "gpt-4o",
+  "pass_threshold": 0.6,
+  "evaluation_criteria": {
+    "comprehensiveness": "Does the summary cover all key points and important details? (0-1 scale)",
+    "accuracy": "Are all facts correct with no hallucinations or errors? (0-1 scale)",
+    "coherence": "Is the summary well-organized, logical, and easy to follow? (0-1 scale)",
+    "conciseness": "Is the level of detail appropriate - not too verbose or too brief? (0-1 scale)"
+  },
+  "queries": [
+    {
+      "id": "SUMMARY-MB-001",
+      "query": "Summarize this insurance claim",
+      "source": "Reused from MGR-CB-009 (manager code-based)",
+      "difficulty": "easy",
+      "query_type": "comprehensive_summary",
+      "expected_elements": [
+        "Accident details (date, location, parties involved)",
+        "Damage assessment and repairs",
+        "Medical treatment if applicable",
+        "Claim resolution and costs",
+        "Timeline of key events"
+      ],
+      "evaluation_focus": [
+        "Covers all major aspects of the claim",
+        "Includes key dates and amounts",
+        "Mentions outcome/resolution",
+        "Appropriate level of detail for a general summary"
+      ]
+    },
+    {
+      "id": "SUMMARY-MB-002",
+      "query": "What was the timeline of major events?",
+      "source": "Reused from MGR-CB-010 (manager code-based)",
+      "difficulty": "medium",
+      "query_type": "timeline",
+      "expected_elements": [
+        "Accident date: October 15, 2024",
+        "Initial report and assessment",
+        "Repair process dates",
+        "Medical treatment timeline if mentioned",
+        "Claim closure: November 12, 2024"
+      ],
+      "evaluation_focus": [
+        "Chronological organization",
+        "Key milestones with dates",
+        "Logical flow from start to finish",
+        "Not too granular (major events only)"
+      ]
+    },
+    {
+      "id": "SUMMARY-MB-003",
+      "query": "What was the final outcome of the claim?",
+      "source": "Reused from MGR-CB-011 (manager code-based)",
+      "difficulty": "easy",
+      "query_type": "outcome_focused",
+      "expected_elements": [
+        "Claim status: Closed/Paid",
+        "Full recovery through subrogation",
+        "Vehicle repaired successfully",
+        "Medical treatment completed",
+        "Total costs and recovery amounts"
+      ],
+      "evaluation_focus": [
+        "Clear statement of final resolution",
+        "Mentions key outcomes (repair, medical, financial)",
+        "Positive resolution emphasized",
+        "Concise but complete"
+      ]
+    },
+    {
+      "id": "SUMMARY-MB-004",
+      "query": "Who were the main parties involved in this claim?",
+      "source": "Reused from MGR-CB-012 (manager code-based)",
+      "difficulty": "medium",
+      "query_type": "entity_listing",
+      "expected_elements": [
+        "Insured: Jennifer Martinez",
+        "At-fault driver: Michael Johnson",
+        "Adjuster: Robert Chen",
+        "Third-party insurer: State Farm",
+        "Witnesses, repair shops, medical providers"
+      ],
+      "evaluation_focus": [
+        "Lists key people and organizations",
+        "Distinguishes roles clearly",
+        "Complete but not exhaustive",
+        "Organized by role or importance"
+      ]
+    },
+    {
+      "id": "SUMMARY-MB-005",
+      "query": "Explain what led to the claim and how it was handled",
+      "source": "Reused from MGR-CB-013 (manager code-based)",
+      "difficulty": "medium",
+      "query_type": "narrative",
+      "expected_elements": [
+        "Cause: Collision at intersection",
+        "At-fault party ran stop sign",
+        "Claim process: Assessment, repair, medical",
+        "Subrogation recovery",
+        "Successful resolution"
+      ],
+      "evaluation_focus": [
+        "Clear cause-and-effect narrative",
+        "Logical progression through claim process",
+        "Connects events coherently",
+        "Appropriate detail level"
+      ]
+    },
+    {
+      "id": "SUMMARY-MB-006",
+      "query": "Give me an overview of the repair process",
+      "source": "Reused from MGR-CB-014 (manager code-based)",
+      "difficulty": "medium",
+      "query_type": "process_overview",
+      "expected_elements": [
+        "Initial damage assessment",
+        "Repair authorization and parts ordering",
+        "Actual repair work performed",
+        "Duration and completion",
+        "Cost information"
+      ],
+      "evaluation_focus": [
+        "Covers repair workflow sequentially",
+        "Mentions key steps without excessive detail",
+        "Includes timing and costs",
+        "Clear and organized"
+      ]
+    },
+    {
+      "id": "SUMMARY-MB-007",
+      "query": "Describe the sequence of events from accident to claim closure",
+      "source": "Reused from MGR-CB-015 (manager code-based)",
+      "difficulty": "hard",
+      "query_type": "comprehensive_timeline",
+      "expected_elements": [
+        "Accident occurrence",
+        "Initial report and emergency response",
+        "Damage and medical assessment",
+        "Repair and treatment processes",
+        "Subrogation and closure"
+      ],
+      "evaluation_focus": [
+        "Complete chronological narrative",
+        "All major phases covered",
+        "Smooth transitions between phases",
+        "Appropriate detail for full story"
+      ]
+    },
+    {
+      "id": "SUMMARY-MB-008",
+      "query": "What were the key milestones in this claim?",
+      "source": "Reused from MGR-CB-016 (manager code-based)",
+      "difficulty": "medium",
+      "query_type": "milestone_identification",
+      "expected_elements": [
+        "Accident date",
+        "Claim filed date",
+        "Repair completion",
+        "Medical treatment completion",
+        "Subrogation settlement",
+        "Claim closure"
+      ],
+      "evaluation_focus": [
+        "Identifies truly important milestones",
+        "Appropriate number (not too many)",
+        "Dates or timeframes included",
+        "Clear significance of each"
+      ]
+    },
+    {
+      "id": "SUMMARY-MB-009",
+      "query": "How much did everything cost and who paid for it?",
+      "source": "New - financial overview with context",
+      "difficulty": "hard",
+      "query_type": "financial_summary",
+      "expected_elements": [
+        "Total repair cost: $8,847.63",
+        "Medical costs: $2,847.50",
+        "Rental car: $765",
+        "Initially paid by insurer",
+        "Full recovery from State Farm via subrogation"
+      ],
+      "evaluation_focus": [
+        "Complete cost breakdown",
+        "Explains payment flow (initial vs. final)",
+        "Mentions subrogation recovery",
+        "Clear who ultimately paid"
+      ]
+    },
+    {
+      "id": "SUMMARY-MB-010",
+      "query": "What happened during the accident and what was the damage?",
+      "source": "New - accident-focused summary",
+      "difficulty": "medium",
+      "query_type": "incident_summary",
+      "expected_elements": [
+        "Location and circumstances",
+        "At-fault party ran stop sign",
+        "Impact details",
+        "Vehicle damage (rear driver side)",
+        "Minor injuries (cervical strain)"
+      ],
+      "evaluation_focus": [
+        "Clear description of accident",
+        "Fault attribution",
+        "Damage assessment",
+        "Injury status",
+        "Appropriate detail without being too technical"
+      ]
+    },
+    {
+      "id": "SUMMARY-MB-011",
+      "query": "Tell me about the medical treatment in this claim",
+      "source": "New - medical-focused summary",
+      "difficulty": "medium",
+      "query_type": "medical_overview",
+      "expected_elements": [
+        "Initial injury: Cervical strain (whiplash)",
+        "Treatment: Physical therapy (8 sessions)",
+        "Duration: ~3 weeks",
+        "Outcome: Full recovery",
+        "Total medical cost: $2,847.50"
+      ],
+      "evaluation_focus": [
+        "Covers diagnosis, treatment, outcome",
+        "Appropriate medical terminology",
+        "Includes key facts (cost, duration)",
+        "Clear resolution statement"
+      ]
+    },
+    {
+      "id": "SUMMARY-MB-012",
+      "query": "Walk me through what the adjuster did from start to finish",
+      "source": "New - adjuster activity summary",
+      "difficulty": "hard",
+      "query_type": "role_focused_summary",
+      "expected_elements": [
+        "Initial claim assignment",
+        "Investigation and documentation",
+        "Vehicle inspection and authorization",
+        "Medical claim handling",
+        "Subrogation coordination",
+        "Final closure"
+      ],
+      "evaluation_focus": [
+        "Adjuster's perspective/activities",
+        "Sequential flow of responsibilities",
+        "Decision points highlighted",
+        "Complete workflow coverage"
+      ]
+    },
+    {
+      "id": "SUMMARY-MB-013",
+      "query": "What made this claim successful?",
+      "source": "New - success factors analysis",
+      "difficulty": "hard",
+      "query_type": "analytical_summary",
+      "expected_elements": [
+        "Clear liability (police citation)",
+        "Prompt claim filing",
+        "Thorough documentation",
+        "Cooperative parties",
+        "Successful subrogation",
+        "Full recovery achieved"
+      ],
+      "evaluation_focus": [
+        "Analytical perspective (why succeeded)",
+        "Identifies key success factors",
+        "Demonstrates understanding of claim process",
+        "Insightful rather than just descriptive"
+      ]
+    },
+    {
+      "id": "SUMMARY-MB-014",
+      "query": "Compare the initial estimates with the final costs",
+      "source": "New - comparative summary",
+      "difficulty": "hard",
+      "query_type": "comparative_analysis",
+      "expected_elements": [
+        "Initial repair estimate vs. final cost",
+        "Any cost changes or reasons",
+        "Medical cost expectations vs. actual",
+        "Overall financial accuracy"
+      ],
+      "evaluation_focus": [
+        "Identifies comparison points",
+        "Notes similarities/differences",
+        "Explains any discrepancies",
+        "Analytical approach"
+      ]
+    },
+    {
+      "id": "SUMMARY-MB-015",
+      "query": "Give me a brief summary - just the essential facts",
+      "source": "New - ultra-concise summary test",
+      "difficulty": "medium",
+      "query_type": "concise_summary",
+      "expected_elements": [
+        "Accident: Oct 15, rear-end collision",
+        "At-fault: Other driver",
+        "Damage: Vehicle rear driver side, minor injury",
+        "Resolution: Fully repaired, full recovery",
+        "Status: Closed, no cost to insured"
+      ],
+      "evaluation_focus": [
+        "Tests conciseness criterion heavily",
+        "Should be much shorter than full summaries",
+        "Only truly essential facts",
+        "No unnecessary detail"
+      ]
+    }
+  ],
+  "metadata": {
+    "created_date": "2025-01-13",
+    "purpose": "Model-based evaluation of Summary Agent's overview and synthesis capabilities",
+    "agent": "summary",
+    "reused_queries": "8 queries from Manager Agent code-based tests (MGR-CB-009 through MGR-CB-016)",
+    "new_queries": "7 new queries testing various summary types and difficulty levels",
+    "query_types": {
+      "comprehensive_summary": 1,
+      "timeline": 1,
+      "outcome_focused": 1,
+      "entity_listing": 1,
+      "narrative": 1,
+      "process_overview": 1,
+      "comprehensive_timeline": 1,
+      "milestone_identification": 1,
+      "financial_summary": 1,
+      "incident_summary": 1,
+      "medical_overview": 1,
+      "role_focused_summary": 1,
+      "analytical_summary": 1,
+      "comparative_analysis": 1,
+      "concise_summary": 1
+    },
+    "difficulty_distribution": {
+      "easy": 2,
+      "medium": 8,
+      "hard": 5
+    },
+    "evaluation_approach": {
+      "judge": "LLM (gpt-4o)",
+      "criteria": [
+        "Comprehensiveness (0-1): Coverage of key points",
+        "Accuracy (0-1): Factual correctness",
+        "Coherence (0-1): Organization and flow",
+        "Conciseness (0-1): Appropriate detail level"
+      ],
+      "overall_score": "Average of 4 criteria",
+      "pass_threshold": 0.6
+    },
+    "notes": [
+      "All queries expect narrative/overview responses, not single facts",
+      "Judge will have access to full PDF to verify accuracy and completeness",
+      "Variety of query types tests different summary capabilities",
+      "Difficulty reflects complexity of synthesis required",
+      "Expected elements guide evaluation but aren't rigid requirements"
+    ]
+  }
+}

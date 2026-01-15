@@ -1,0 +1,130 @@
+{
+  "evaluation_info": {
+    "agent": "needle",
+    "grader_type": "human",
+    "evaluator": "[Your Name]",
+    "evaluation_date": "[YYYY-MM-DD]",
+    "total_queries": 5,
+    "pass_threshold": 3.0,
+    "notes": "Manual evaluation of Needle Agent's factual retrieval accuracy"
+  },
+  "query_results": [
+    {
+      "query_id": "NEEDLE-HUMAN-001",
+      "query": "What was the diagnosis code from the medical examination?",
+      "expected_answer": "S13.4XXA",
+      "actual_answer": "[Paste Needle Agent's answer here]",
+      "scores": {
+        "factual_accuracy": 0.0,
+        "completeness": 0.0,
+        "precision": 0.0,
+        "overall_quality": 0.0
+      },
+      "average_score": 0.0,
+      "passed": false,
+      "comments": "[Your evaluation notes]"
+    },
+    {
+      "query_id": "NEEDLE-HUMAN-002",
+      "query": "Who was the primary adjuster assigned to this claim, and what was their employee ID?",
+      "expected_answer": "Robert Chen, employee ID ADJ-4521",
+      "actual_answer": "[Paste Needle Agent's answer here]",
+      "scores": {
+        "factual_accuracy": 0.0,
+        "completeness": 0.0,
+        "precision": 0.0,
+        "overall_quality": 0.0
+      },
+      "average_score": 0.0,
+      "passed": false,
+      "comments": "[Your evaluation notes]"
+    },
+    {
+      "query_id": "NEEDLE-HUMAN-003",
+      "query": "What was the patient's resting heart rate during physical therapy?",
+      "expected_answer": "68 BPM",
+      "actual_answer": "[Paste Needle Agent's answer here]",
+      "scores": {
+        "factual_accuracy": 0.0,
+        "completeness": 0.0,
+        "precision": 0.0,
+        "overall_quality": 0.0
+      },
+      "average_score": 0.0,
+      "passed": false,
+      "comments": "[Your evaluation notes]"
+    },
+    {
+      "query_id": "NEEDLE-HUMAN-004",
+      "query": "How much did repairs cost in total, and how many labor hours were needed?",
+      "expected_answer": "Total repair cost: $8,847.63, Labor hours: 42.5 hours",
+      "actual_answer": "[Paste Needle Agent's answer here]",
+      "scores": {
+        "factual_accuracy": 0.0,
+        "completeness": 0.0,
+        "precision": 0.0,
+        "overall_quality": 0.0
+      },
+      "average_score": 0.0,
+      "passed": false,
+      "comments": "[Your evaluation notes]"
+    },
+    {
+      "query_id": "NEEDLE-HUMAN-005",
+      "query": "What was the insured's final out-of-pocket cost after subrogation?",
+      "expected_answer": "$0 (or $0.00) - Full recovery achieved, deductible refunded",
+      "actual_answer": "[Paste Needle Agent's answer here]",
+      "scores": {
+        "factual_accuracy": 0.0,
+        "completeness": 0.0,
+        "precision": 0.0,
+        "overall_quality": 0.0
+      },
+      "average_score": 0.0,
+      "passed": false,
+      "comments": "[Your evaluation notes - especially important for this synthesis query]"
+    }
+  ],
+  "overall_results": {
+    "total_passed": 0,
+    "total_failed": 5,
+    "pass_rate_percentage": 0.0,
+    "average_score_all_queries": 0.0,
+    "score_breakdown": {
+      "factual_accuracy": 0.0,
+      "completeness": 0.0,
+      "precision": 0.0,
+      "overall_quality": 0.0
+    }
+  },
+  "comparison_with_automated": {
+    "code_based": {
+      "accuracy": "90% (18/20)",
+      "notes": "Strong performance on exact value retrieval"
+    },
+    "model_based": {
+      "pass_rate": "73.3% (11/15)",
+      "average_score": 0.744,
+      "factual_accuracy": 0.667,
+      "completeness": 0.767,
+      "precision": 0.800,
+      "notes": "Weakest on factual accuracy, strongest on precision"
+    }
+  },
+  "evaluator_assessment": {
+    "key_strengths": [
+      "[List 2-3 strengths you observed]"
+    ],
+    "areas_for_improvement": [
+      "[List 2-3 areas needing improvement]"
+    ],
+    "overall_comments": "[Your overall assessment of Needle Agent's performance]",
+    "time_spent_minutes": 0
+  },
+  "instructions": {
+    "how_to_score": "Use 1-5 scale (see needle_human_rubric.md)",
+    "how_to_convert": "Convert 1-5 scores to 0.0-1.0 by dividing by 5 (e.g., 4/5 = 0.8)",
+    "pass_threshold": "Average score ≥ 3.0 (or 0.6 when converted to 0-1 scale)",
+    "how_to_calculate": "Average = (factual_accuracy + completeness + precision + overall_quality) / 4"
+  }
+}

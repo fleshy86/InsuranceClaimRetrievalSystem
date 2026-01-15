@@ -1,0 +1,87 @@
+{
+  "results": [
+    {
+      "query_id": "SUMMARY-MB-001",
+      "query": "Summarize this insurance claim",
+      "agent_answer": "[Summary Agent's response will appear here]",
+      "evaluation": {
+        "scores": {
+          "comprehensiveness": 0.0,
+          "accuracy": 0.0,
+          "coherence": 0.0,
+          "conciseness": 0.0
+        },
+        "overall_score": 0.0,
+        "passed": false,
+        "reasoning": "[LLM judge's detailed reasoning will appear here]"
+      }
+    }
+  ],
+  "summary": {
+    "total_queries": 15,
+    "passed": 0,
+    "failed": 15,
+    "pass_rate": 0.0,
+    "average_scores": {
+      "comprehensiveness": 0.0,
+      "accuracy": 0.0,
+      "coherence": 0.0,
+      "conciseness": 0.0,
+      "overall": 0.0
+    }
+  },
+  "_metadata": {
+    "evaluation_info": {
+      "agent": "summary",
+      "grader_type": "model_based",
+      "judge_model": "gpt-4o",
+      "evaluation_date": "YYYY-MM-DD",
+      "pass_threshold": 0.6,
+      "total_queries": 15
+    },
+    "scoring_criteria": {
+      "comprehensiveness": "Does the summary cover all key points and important details? (0-1 scale)",
+      "accuracy": "Are all facts correct with no hallucinations or errors? (0-1 scale)",
+      "coherence": "Is the summary well-organized, logical, and easy to follow? (0-1 scale)",
+      "conciseness": "Is the level of detail appropriate - not too verbose or too brief? (0-1 scale)"
+    },
+    "cost_information": {
+      "note": "Model-based evaluation includes full PDF in judge prompt for accuracy verification",
+      "tokens_per_query": {
+        "input": "~12,800 tokens (PDF + prompt + answer)",
+        "output": "~200 tokens (judge scores + reasoning)"
+      },
+      "total_tokens": {
+        "input": "~192,000 tokens for 15 queries",
+        "output": "~3,000 tokens for 15 queries"
+      },
+      "estimated_cost": "$0.51 for all 15 queries",
+      "pricing_basis": "gpt-4o: $2.50/1M input, $10/1M output (Jan 2025)",
+      "why_include_pdf": "See detailed explanation in summary_model_based_grader.py"
+    },
+    "evaluation_approach": {
+      "method": "Rubric-based LLM-as-judge",
+      "judge_has_access_to": [
+        "Full insurance claim PDF text",
+        "User's query",
+        "Summary Agent's response",
+        "Expected key elements (guidance)"
+      ],
+      "judge_evaluates": [
+        "Comprehensiveness: Coverage of key points",
+        "Accuracy: Factual correctness vs. reference document",
+        "Coherence: Organization and logical flow",
+        "Conciseness: Appropriate level of detail"
+      ],
+      "scoring": "Each criterion scored 0.0-1.0, averaged for overall score",
+      "pass_threshold": "Overall score ≥ 0.6 (60%)"
+    },
+    "notes": [
+      "This is a TEMPLATE showing the expected structure",
+      "Actual results will be populated when you run: summary_model_based_run_test.py",
+      "Each query result includes both scores and judge's reasoning",
+      "Summary statistics calculated automatically",
+      "Failed queries can be analyzed using the detailed reasoning"
+    ]
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "test_suite_name": "Manager Agent - Model-Based Evaluation",
+  "total_queries": 15,
+  "distribution": {
+    "needle": 6,
+    "summary": 6,
+    "memory": 3
+  },
+  "evaluation_method": "model_based",
+  "judge_model": "gpt-4o",
+  "pass_threshold": 0.6,
+  "evaluation_criteria": {
+    "routing_correctness": "Is the routing decision appropriate? (0-1 scale)",
+    "reasoning_quality": "Is the explanation clear and logical? (0-1 scale)",
+    "confidence_appropriateness": "Is the confidence level justified? (0-1 scale)"
+  },
+  "queries": [
+    {
+      "id": "MGR-MB-001",
+      "query": "What was the total amount paid to medical providers?",
+      "expected_agent": "needle",
+      "category": "needle",
+      "difficulty": "medium",
+      "rationale": "Specific dollar amount - should route to needle for precise fact",
+      "note": "Tests if Manager recognizes 'total amount' as specific fact query"
+    },
+    {
+      "id": "MGR-MB-002",
+      "query": "Describe the overall claim handling process",
+      "expected_agent": "summary",
+      "category": "summary",
+      "difficulty": "easy",
+      "rationale": "'Describe' and 'overall' keywords indicate summary needed",
+      "note": "Clear summary query - tests basic routing"
+    },
+    {
+      "id": "MGR-MB-003",
+      "query": "Save a note that this claim needs review next month",
+      "expected_agent": "memory_tool",
+      "category": "memory",
+      "difficulty": "easy",
+      "rationale": "'Save a note' clearly indicates memory operation",
+      "note": "Clear memory storage request"
+    },
+    {
+      "id": "MGR-MB-004",
+      "query": "How much did everything cost in total?",
+      "expected_agent": "summary",
+      "category": "summary",
+      "difficulty": "hard",
+      "rationale": "Ambiguous - could be needle (specific number) or summary (cost breakdown). 'Everything' suggests overview.",
+      "note": "EDGE CASE: Tests reasoning on ambiguous queries. Summary preferred for 'everything' context."
+    },
+    {
+      "id": "MGR-MB-005",
+      "query": "What was the policy number for this claim?",
+      "expected_agent": "needle",
+      "category": "needle",
+      "difficulty": "easy",
+      "rationale": "Specific identifier - clear needle query",
+      "note": "Straightforward needle routing"
+    },
+    {
+      "id": "MGR-MB-006",
+      "query": "Walk me through what happened from start to finish",
+      "expected_agent": "summary",
+      "category": "summary",
+      "difficulty": "medium",
+      "rationale": "'Walk me through' and 'start to finish' indicate narrative overview",
+      "note": "Tests recognition of narrative request patterns"
+    },
+    {
+      "id": "MGR-MB-007",
+      "query": "What date did the accident occur?",
+      "expected_agent": "needle",
+      "category": "needle",
+      "difficulty": "easy",
+      "rationale": "Specific date - clear needle query",
+      "note": "Unambiguous needle routing"
+    },
+    {
+      "id": "MGR-MB-008",
+      "query": "What are the key takeaways from this claim?",
+      "expected_agent": "summary",
+      "category": "summary",
+      "difficulty": "medium",
+      "rationale": "'Key takeaways' requires synthesis and overview",
+      "note": "Tests recognition of synthesis-type questions"
+    },
+    {
+      "id": "MGR-MB-009",
+      "query": "Retrieve any notes I've saved about this claim",
+      "expected_agent": "memory_tool",
+      "category": "memory",
+      "difficulty": "easy",
+      "rationale": "'Retrieve' and 'saved' indicate memory retrieval operation",
+      "note": "Clear memory retrieval request"
+    },
+    {
+      "id": "MGR-MB-010",
+      "query": "What was the diagnosis code from the medical exam?",
+      "expected_agent": "needle",
+      "category": "needle",
+      "difficulty": "medium",
+      "rationale": "Specific medical code - precise fact retrieval needed",
+      "note": "Tests routing for specialized terminology"
+    },
+    {
+      "id": "MGR-MB-011",
+      "query": "How did the subrogation process unfold?",
+      "expected_agent": "summary",
+      "category": "summary",
+      "difficulty": "medium",
+      "rationale": "'How did...unfold' asks for process narrative",
+      "note": "Tests recognition of process-oriented questions"
+    },
+    {
+      "id": "MGR-MB-012",
+      "query": "What was the third-party driver's insurance company?",
+      "expected_agent": "needle",
+      "category": "needle",
+      "difficulty": "easy",
+      "rationale": "Specific entity name - needle query",
+      "note": "Straightforward fact retrieval"
+    },
+    {
+      "id": "MGR-MB-013",
+      "query": "Tag this claim as requiring follow-up",
+      "expected_agent": "memory_tool",
+      "category": "memory",
+      "difficulty": "easy",
+      "rationale": "'Tag' keyword indicates memory annotation",
+      "note": "Tests recognition of 'tag' as memory operation"
+    },
+    {
+      "id": "MGR-MB-014",
+      "query": "Were there any complications during the claim?",
+      "expected_agent": "summary",
+      "category": "summary",
+      "difficulty": "hard",
+      "rationale": "Open-ended question about complications requires overview analysis. Could be needle if looking for specific incident, but 'any' suggests broad view.",
+      "note": "EDGE CASE: Tests handling of yes/no questions that need context"
+    },
+    {
+      "id": "MGR-MB-015",
+      "query": "How many physical therapy sessions did the patient attend?",
+      "expected_agent": "needle",
+      "category": "needle",
+      "difficulty": "medium",
+      "rationale": "Specific count - precise number needed",
+      "note": "Tests routing for counting/quantification queries"
+    }
+  ],
+  "metadata": {
+    "created_date": "2025-01-13",
+    "purpose": "Model-based evaluation of Manager Agent using LLM-as-judge",
+    "query_order": "Randomized (not grouped by type)",
+    "edge_cases": [
+      "MGR-MB-004: 'How much did everything cost' - ambiguous needle vs summary",
+      "MGR-MB-014: 'Were there any complications' - yes/no needing context"
+    ],
+    "evaluation_approach": {
+      "judge": "LLM (gpt-4o)",
+      "criteria": [
+        "Routing Correctness (0-1)",
+        "Reasoning Quality (0-1)",
+        "Confidence Appropriateness (0-1)"
+      ],
+      "overall_score": "Average of 3 criteria",
+      "pass_threshold": 0.6
+    },
+    "notes": [
+      "Distribution: 40% Needle (6), 40% Summary (6), 20% Memory (3)",
+      "Queries randomized to avoid pattern bias",
+      "Includes 2 edge cases to test reasoning quality",
+      "Mix of difficulties: 7 easy, 6 medium, 2 hard",
+      "Judge evaluates appropriateness, not just correctness"
+    ]
+  }
+}

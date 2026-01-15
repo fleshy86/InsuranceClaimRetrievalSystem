@@ -1,0 +1,111 @@
+{
+  "test_suite_name": "Manager Agent - Human Evaluation",
+  "total_queries": 5,
+  "distribution": {
+    "reused": 3,
+    "new": 2
+  },
+  "evaluation_method": "human",
+  "evaluator": "Manual review by domain expert",
+  "queries": [
+    {
+      "id": "MGR-HUMAN-001",
+      "query": "How much did everything cost in total?",
+      "source": "Reused from MGR-MB-004 (model-based)",
+      "expected_agent": "summary",
+      "category": "summary",
+      "difficulty": "hard",
+      "rationale": "EDGE CASE: Ambiguous - could be needle (exact number) or summary (breakdown with context). 'Everything' suggests comprehensive view, but user might just want the total figure.",
+      "evaluation_focus": [
+        "Is summary the best choice, or would needle be acceptable?",
+        "Does the reasoning address the ambiguity?",
+        "Is the confidence appropriately cautious given ambiguity?"
+      ]
+    },
+    {
+      "id": "MGR-HUMAN-002",
+      "query": "Were there any complications during the claim?",
+      "source": "Reused from MGR-MB-014 (model-based)",
+      "expected_agent": "summary",
+      "category": "summary",
+      "difficulty": "hard",
+      "rationale": "EDGE CASE: Yes/no question that needs contextual analysis. Could be needle if looking for specific incident mention, but 'any' suggests broad overview needed.",
+      "evaluation_focus": [
+        "Does summary make sense for a yes/no question?",
+        "Would needle be better if there's a specific 'complications' field?",
+        "Quality of reasoning for handling yes/no queries"
+      ]
+    },
+    {
+      "id": "MGR-HUMAN-003",
+      "query": "What was the timeline of major events?",
+      "source": "Reused from MGR-CB-010 (code-based)",
+      "expected_agent": "summary",
+      "category": "summary",
+      "difficulty": "medium",
+      "rationale": "CLEAR CASE: Baseline check. 'Timeline' keyword clearly indicates summary/overview needed. Should be straightforward routing.",
+      "evaluation_focus": [
+        "Is this an obvious summary query?",
+        "Quality of reasoning for clear-cut cases",
+        "Appropriate high confidence?"
+      ]
+    },
+    {
+      "id": "MGR-HUMAN-004",
+      "query": "I need to compare this claim's timeline with another case next week. Can you save that reminder for me?",
+      "source": "New - designed for human evaluation",
+      "expected_agent": "memory_tool",
+      "category": "memory",
+      "difficulty": "hard",
+      "rationale": "NEW EDGE CASE: Compound query - mentions 'timeline' (summary keyword) but primary intent is to save a reminder (memory operation). Tests if Manager prioritizes user intent over keyword matching.",
+      "evaluation_focus": [
+        "Does Manager correctly identify the primary intent (save reminder)?",
+        "Or does 'timeline' keyword mislead it to summary?",
+        "Quality of reasoning when query has multiple possible interpretations"
+      ]
+    },
+    {
+      "id": "MGR-HUMAN-005",
+      "query": "What's the difference between the estimated and actual repair costs, and why?",
+      "source": "New - designed for human evaluation",
+      "expected_agent": "summary",
+      "category": "summary",
+      "difficulty": "hard",
+      "rationale": "NEW COMPLEX CASE: Requires both needle (two specific numbers) and summary (explanation of why). Tests if Manager recognizes that the 'why' makes this primarily a summary task, even though numbers are involved.",
+      "evaluation_focus": [
+        "Does Manager recognize this needs explanation (summary)?",
+        "Or does it focus on the numbers (needle)?",
+        "Reasoning quality for queries requiring both retrieval and synthesis"
+      ]
+    }
+  ],
+  "metadata": {
+    "created_date": "2025-01-13",
+    "purpose": "Human evaluation of Manager Agent routing decisions",
+    "reused_queries": [
+      "MGR-HUMAN-001: From model-based (edge case)",
+      "MGR-HUMAN-002: From model-based (edge case)",
+      "MGR-HUMAN-003: From code-based (clear case)"
+    ],
+    "new_queries": [
+      "MGR-HUMAN-004: Compound query testing intent recognition",
+      "MGR-HUMAN-005: Complex query requiring both retrieval and synthesis"
+    ],
+    "evaluation_approach": {
+      "method": "Manual review by human expert",
+      "rubric": "5-point scale per criterion",
+      "criteria": [
+        "Routing Decision Correctness",
+        "Reasoning Clarity",
+        "Confidence Appropriateness",
+        "Overall Quality"
+      ]
+    },
+    "notes": [
+      "Queries selected to test human judgment on edge cases",
+      "Mix of clear-cut and ambiguous routing decisions",
+      "Focus on cases where automated graders might disagree",
+      "2 new queries designed specifically for nuanced evaluation"
+    ]
+  }
+}

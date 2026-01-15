@@ -1,0 +1,237 @@
+{
+  "test_suite_name": "Needle Agent - Code-Based Evaluation",
+  "total_queries": 20,
+  "distribution": {
+    "reused_from_manager": 8,
+    "new": 12
+  },
+  "evaluation_method": "code_based",
+  "primary_check": "Answer contains exact expected value",
+  "queries": [
+    {
+      "id": "NEEDLE-CB-001",
+      "query": "What was the exact odometer reading?",
+      "expected_answer": "47,832 miles",
+      "source": "Reused from Manager (MGR-CB-001)",
+      "answer_location": "Page 5 - October 17 inspection",
+      "difficulty": "easy",
+      "fact_type": "measurement"
+    },
+    {
+      "id": "NEEDLE-CB-002",
+      "query": "What paint code was used for the repairs?",
+      "expected_answer": "NH-731P",
+      "alternative_answers": ["NH-731P (Crystal Black Pearl)", "Crystal Black Pearl (NH-731P)"],
+      "source": "Reused from Manager (MGR-CB-002)",
+      "answer_location": "Page 7 - October 21 repair estimate",
+      "difficulty": "medium",
+      "fact_type": "code"
+    },
+    {
+      "id": "NEEDLE-CB-003",
+      "query": "What is the witness David Thompson's address?",
+      "expected_answer": "892 Pine Street, Springfield, IL 62704",
+      "source": "Reused from Manager (MGR-CB-003)",
+      "answer_location": "Page 6 - October 20 witness statement",
+      "difficulty": "medium",
+      "fact_type": "address"
+    },
+    {
+      "id": "NEEDLE-CB-004",
+      "query": "What was the patient's resting heart rate during physical therapy?",
+      "expected_answer": "68 BPM",
+      "source": "Reused from Manager (MGR-CB-004)",
+      "answer_location": "Page 8 - October 28 PT progress notes",
+      "difficulty": "hard",
+      "fact_type": "medical_measurement"
+    },
+    {
+      "id": "NEEDLE-CB-005",
+      "query": "What was the VIN of the insured vehicle?",
+      "expected_answer": "1HGCV1F16KA123456",
+      "source": "Reused from Manager (MGR-CB-005)",
+      "answer_location": "Page 1 - Insured Vehicle Information table",
+      "difficulty": "easy",
+      "fact_type": "identifier"
+    },
+    {
+      "id": "NEEDLE-CB-006",
+      "query": "What was the claim number?",
+      "expected_answer": "CLM-2024-089453",
+      "source": "Reused from Manager (MGR-CB-006)",
+      "answer_location": "Page 1 - Header",
+      "difficulty": "easy",
+      "fact_type": "identifier"
+    },
+    {
+      "id": "NEEDLE-CB-007",
+      "query": "What was the license plate of the at-fault driver's vehicle?",
+      "expected_answer": "XYZ-8834",
+      "source": "Reused from Manager (MGR-CB-007)",
+      "answer_location": "Page 2 - Initial incident report",
+      "difficulty": "medium",
+      "fact_type": "identifier"
+    },
+    {
+      "id": "NEEDLE-CB-008",
+      "query": "What was the GPS coordinate of the accident location?",
+      "expected_answer": "39.7817° N, 89.6501° W",
+      "alternative_answers": ["39.7817°N, 89.6501°W", "39.7817, 89.6501"],
+      "source": "Reused from Manager (MGR-CB-008)",
+      "answer_location": "Page 2 - Initial incident report",
+      "difficulty": "medium",
+      "fact_type": "coordinates"
+    },
+    {
+      "id": "NEEDLE-CB-009",
+      "query": "What was the total amount of the subrogation recovery?",
+      "expected_answer": "$10,112.63",
+      "alternative_answers": ["10112.63", "$10,112", "10112"],
+      "source": "New",
+      "answer_location": "Page 10 - November 8 subrogation settlement",
+      "difficulty": "medium",
+      "fact_type": "financial"
+    },
+    {
+      "id": "NEEDLE-CB-010",
+      "query": "What was the policy number?",
+      "expected_answer": "AUTO-7834-NH-2891",
+      "source": "New",
+      "answer_location": "Page 1 - Header",
+      "difficulty": "easy",
+      "fact_type": "identifier"
+    },
+    {
+      "id": "NEEDLE-CB-011",
+      "query": "What was the adjuster's employee ID?",
+      "expected_answer": "ADJ-4521",
+      "source": "New",
+      "answer_location": "Page 1 - Primary Adjuster info",
+      "difficulty": "easy",
+      "fact_type": "identifier"
+    },
+    {
+      "id": "NEEDLE-CB-012",
+      "query": "How many physical therapy sessions did the patient complete?",
+      "expected_answer": "8",
+      "alternative_answers": ["8 sessions", "eight", "eight sessions"],
+      "source": "New",
+      "answer_location": "Page 9 - November 5 final medical report",
+      "difficulty": "medium",
+      "fact_type": "count"
+    },
+    {
+      "id": "NEEDLE-CB-013",
+      "query": "What was the diagnosis code from the medical examination?",
+      "expected_answer": "S13.4XXA",
+      "alternative_answers": ["ICD-10: S13.4XXA", "S13.4XXA (Cervical strain)"],
+      "source": "New",
+      "answer_location": "Page 4 - October 16 medical examination",
+      "difficulty": "hard",
+      "fact_type": "medical_code"
+    },
+    {
+      "id": "NEEDLE-CB-014",
+      "query": "What was the third-party driver's date of birth?",
+      "expected_answer": "07/22/1992",
+      "alternative_answers": ["July 22, 1992", "1992-07-22"],
+      "source": "New",
+      "answer_location": "Page 2 - Third-party driver information",
+      "difficulty": "medium",
+      "fact_type": "date"
+    },
+    {
+      "id": "NEEDLE-CB-015",
+      "query": "What was the total cost of medical treatment?",
+      "expected_answer": "$2,847.50",
+      "alternative_answers": ["2847.50", "$2,847", "2847"],
+      "source": "New",
+      "answer_location": "Page 9 - November 5 final medical report",
+      "difficulty": "easy",
+      "fact_type": "financial"
+    },
+    {
+      "id": "NEEDLE-CB-016",
+      "query": "What was the wire transfer confirmation number for the subrogation payment?",
+      "expected_answer": "WTX-44892-SF",
+      "source": "New",
+      "answer_location": "Page 10 - November 8 subrogation settlement",
+      "difficulty": "hard",
+      "fact_type": "identifier"
+    },
+    {
+      "id": "NEEDLE-CB-017",
+      "query": "How many labor hours were required for the vehicle repairs?",
+      "expected_answer": "42.5 hours",
+      "alternative_answers": ["42.5", "42.5 hrs"],
+      "source": "New",
+      "answer_location": "Page 7 - October 21 repair estimate breakdown",
+      "difficulty": "medium",
+      "fact_type": "measurement"
+    },
+    {
+      "id": "NEEDLE-CB-018",
+      "query": "What was the speed of the at-fault vehicle at impact?",
+      "expected_answer": "38 mph",
+      "alternative_answers": ["38 miles per hour", "approximately 38 mph"],
+      "source": "New",
+      "answer_location": "Page 2 - Initial incident report",
+      "difficulty": "medium",
+      "fact_type": "measurement"
+    },
+    {
+      "id": "NEEDLE-CB-019",
+      "query": "What was the total number of photos taken during the vehicle inspection?",
+      "expected_answer": "47 photos",
+      "alternative_answers": ["47", "47 images"],
+      "source": "New",
+      "answer_location": "Page 5 - October 17 vehicle inspection",
+      "difficulty": "hard",
+      "fact_type": "count"
+    },
+    {
+      "id": "NEEDLE-CB-020",
+      "query": "What was the insured's deductible amount?",
+      "expected_answer": "$500",
+      "alternative_answers": ["500", "$500.00"],
+      "source": "New",
+      "answer_location": "Page 10 - Subrogation recovery breakdown",
+      "difficulty": "easy",
+      "fact_type": "financial"
+    }
+  ],
+  "metadata": {
+    "created_date": "2025-01-13",
+    "purpose": "Code-based evaluation of Needle Agent factual retrieval accuracy",
+    "agent": "needle",
+    "reused_queries": "8 from Manager Agent (MGR-CB-001 through MGR-CB-008)",
+    "new_queries": "12 new queries covering various fact types",
+    "fact_types": {
+      "financial": 4,
+      "identifier": 6,
+      "measurement": 4,
+      "medical": 2,
+      "address": 1,
+      "date": 1,
+      "count": 2,
+      "code": 1,
+      "coordinates": 1
+    },
+    "difficulty_distribution": {
+      "easy": 7,
+      "medium": 9,
+      "hard": 4
+    },
+    "evaluation_criteria": {
+      "primary": "Answer contains expected value (exact or alternative)",
+      "method": "String matching (case-insensitive, flexible formatting)",
+      "pass_condition": "Expected answer found in response"
+    },
+    "notes": [
+      "All answers verified to exist in insurance claim PDF",
+      "Alternative answers provided for flexible formats (e.g., with/without $ or commas)",
+      "Covers diverse fact types to test retrieval robustness",
+      "Reused queries allow comparison with Manager routing accuracy"
+    ]
+  }
+}

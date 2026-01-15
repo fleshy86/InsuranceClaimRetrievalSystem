@@ -1,0 +1,118 @@
+{
+  "test_suite_name": "Needle Agent - Human Evaluation",
+  "total_queries": 5,
+  "distribution": {
+    "reused": 3,
+    "new": 2
+  },
+  "evaluation_method": "human",
+  "evaluator": "Manual review by domain expert",
+  "queries": [
+    {
+      "id": "NEEDLE-HUMAN-001",
+      "query": "What was the diagnosis code from the medical examination?",
+      "source": "Reused from NEEDLE-CB-013 (code-based)",
+      "expected_answer": "S13.4XXA",
+      "alternative_answers": ["ICD-10: S13.4XXA", "S13.4XXA (Cervical strain)"],
+      "answer_location": "Page 4 - October 16 medical examination",
+      "difficulty": "hard",
+      "fact_type": "medical_code",
+      "rationale": "BASELINE CHECK: Tests retrieval of precise medical code buried in clinical notes. Code format is exact and must not be confused with description alone.",
+      "evaluation_focus": [
+        "Does the answer include the exact code (S13.4XXA)?",
+        "Is it specific enough (not just 'cervical strain')?",
+        "Are additional context details helpful or accurate?"
+      ]
+    },
+    {
+      "id": "NEEDLE-HUMAN-002",
+      "query": "Who was the primary adjuster assigned to this claim, and what was their employee ID?",
+      "source": "Reused from NEEDLE-MB-010 (model-based)",
+      "expected_answer": "Robert Chen, employee ID ADJ-4521",
+      "alternative_answers": ["Robert Chen (ADJ-4521)", "ADJ-4521 (Robert Chen)", "Sarah Mitchell was senior adjuster, Robert Chen (ADJ-4521) was primary"],
+      "answer_location": "Page 1 - Primary Adjuster info",
+      "difficulty": "medium",
+      "fact_type": "compound",
+      "rationale": "COMPOUND QUERY: Tests ability to retrieve two related facts in one query. Both name AND ID must be present. Note: There's potential confusion with Sarah Mitchell mentioned elsewhere.",
+      "evaluation_focus": [
+        "Are both the name and employee ID provided?",
+        "Is the correct adjuster identified (Robert Chen, not Sarah Mitchell)?",
+        "Is the information clear and complete?"
+      ]
+    },
+    {
+      "id": "NEEDLE-HUMAN-003",
+      "query": "What was the patient's resting heart rate during physical therapy?",
+      "source": "Reused from NEEDLE-CB-004 (code-based)",
+      "expected_answer": "68 BPM",
+      "answer_location": "Page 8 - October 28 PT progress notes",
+      "difficulty": "hard",
+      "fact_type": "medical_measurement",
+      "rationale": "EDGE CASE: 'Needle in haystack' - deeply buried detail in lengthy PT notes. Tests precision in finding specific measurement among many other vital signs.",
+      "evaluation_focus": [
+        "Is the exact value (68 BPM) provided?",
+        "Is it distinguished from other vital signs mentioned?",
+        "Is the unit included (BPM)?"
+      ]
+    },
+    {
+      "id": "NEEDLE-HUMAN-004",
+      "query": "How much did repairs cost in total, and how many labor hours were needed?",
+      "source": "New - designed for human evaluation",
+      "expected_answer": "Total repair cost: $8,847.63, Labor hours: 42.5 hours",
+      "answer_location": "Page 7 - October 21 repair estimate breakdown",
+      "difficulty": "hard",
+      "fact_type": "compound_with_calculation",
+      "rationale": "NEW COMPLEX CASE: Tests compound query with two different fact types (financial + measurement). The 'total' might require understanding that it's parts + labor combined, not just one component. Tests if agent retrieves both facts accurately.",
+      "evaluation_focus": [
+        "Are both facts provided (cost AND labor hours)?",
+        "Is the total cost correct ($8,847.63, not just parts or labor)?",
+        "Are both answers precise (not rounded or approximated)?"
+      ]
+    },
+    {
+      "id": "NEEDLE-HUMAN-005",
+      "query": "What was the insured's final out-of-pocket cost after subrogation?",
+      "source": "New - designed for human evaluation",
+      "expected_answer": "$0 (or $0.00) - Full recovery achieved, deductible refunded",
+      "answer_location": "Page 10 & 13 - Subrogation settlement and final summary",
+      "difficulty": "hard",
+      "fact_type": "calculated_financial",
+      "rationale": "NEW EDGE CASE: Requires understanding the complete financial flow. User paid $500 deductible initially but it was refunded after subrogation. The 'final' cost is actually $0. Tests if agent can synthesize information from multiple sections or just retrieves the initial deductible amount.",
+      "evaluation_focus": [
+        "Does the answer indicate $0 final cost?",
+        "Does it explain that deductible was refunded?",
+        "Or does it incorrectly state $500 (missing the refund context)?"
+      ]
+    }
+  ],
+  "metadata": {
+    "created_date": "2025-01-13",
+    "purpose": "Human evaluation of Needle Agent factual retrieval accuracy",
+    "reused_queries": [
+      "NEEDLE-HUMAN-001: From code-based (medical code - baseline)",
+      "NEEDLE-HUMAN-002: From model-based (compound query)",
+      "NEEDLE-HUMAN-003: From code-based (deeply buried fact)"
+    ],
+    "new_queries": [
+      "NEEDLE-HUMAN-004: Compound query with two different fact types",
+      "NEEDLE-HUMAN-005: Requires financial flow understanding (synthesis)"
+    ],
+    "evaluation_approach": {
+      "method": "Manual review by human expert",
+      "rubric": "5-point scale per criterion",
+      "criteria": [
+        "Factual Accuracy",
+        "Completeness",
+        "Precision",
+        "Overall Quality"
+      ]
+    },
+    "notes": [
+      "Queries test various difficulty levels of factual retrieval",
+      "Mix of simple facts, compound queries, and synthesis-required answers",
+      "Focus on edge cases where automated graders showed weaknesses",
+      "2 new queries designed to test understanding vs. simple retrieval"
+    ]
+  }
+}

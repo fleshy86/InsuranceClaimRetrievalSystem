@@ -1,0 +1,123 @@
+{
+  "evaluation_type": "human",
+  "agent": "manager",
+  "evaluator": "[Your Name]",
+  "evaluation_date": "[YYYY-MM-DD]",
+  "total_queries": 5,
+  "passed": 0,
+  "failed": 0,
+  "pass_threshold": 3.0,
+  "average_score": 0.0,
+  "avg_routing_correctness": 0.0,
+  "avg_reasoning_clarity": 0.0,
+  "avg_confidence_appropriateness": 0.0,
+  "avg_overall_quality": 0.0,
+  "individual_results": [
+    {
+      "query_id": "MGR-HUMAN-001",
+      "query": "How much did everything cost in total?",
+      "expected_agent": "summary",
+      "actual_agent": "",
+      "difficulty": "hard",
+      "manager_reasoning": "",
+      "manager_confidence": "",
+      "scores": {
+        "routing_correctness": 0,
+        "reasoning_clarity": 0,
+        "confidence_appropriateness": 0,
+        "overall_quality": 0
+      },
+      "average_score": 0.0,
+      "passed": false,
+      "evaluator_comments": ""
+    },
+    {
+      "query_id": "MGR-HUMAN-002",
+      "query": "Were there any complications during the claim?",
+      "expected_agent": "summary",
+      "actual_agent": "",
+      "difficulty": "hard",
+      "manager_reasoning": "",
+      "manager_confidence": "",
+      "scores": {
+        "routing_correctness": 0,
+        "reasoning_clarity": 0,
+        "confidence_appropriateness": 0,
+        "overall_quality": 0
+      },
+      "average_score": 0.0,
+      "passed": false,
+      "evaluator_comments": ""
+    },
+    {
+      "query_id": "MGR-HUMAN-003",
+      "query": "What was the timeline of major events?",
+      "expected_agent": "summary",
+      "actual_agent": "",
+      "difficulty": "medium",
+      "manager_reasoning": "",
+      "manager_confidence": "",
+      "scores": {
+        "routing_correctness": 0,
+        "reasoning_clarity": 0,
+        "confidence_appropriateness": 0,
+        "overall_quality": 0
+      },
+      "average_score": 0.0,
+      "passed": false,
+      "evaluator_comments": ""
+    },
+    {
+      "query_id": "MGR-HUMAN-004",
+      "query": "I need to compare this claim's timeline with another case next week. Can you save that reminder for me?",
+      "expected_agent": "memory_tool",
+      "actual_agent": "",
+      "difficulty": "hard",
+      "manager_reasoning": "",
+      "manager_confidence": "",
+      "scores": {
+        "routing_correctness": 0,
+        "reasoning_clarity": 0,
+        "confidence_appropriateness": 0,
+        "overall_quality": 0
+      },
+      "average_score": 0.0,
+      "passed": false,
+      "evaluator_comments": ""
+    },
+    {
+      "query_id": "MGR-HUMAN-005",
+      "query": "What's the difference between the estimated and actual repair costs, and why?",
+      "expected_agent": "summary",
+      "actual_agent": "",
+      "difficulty": "hard",
+      "manager_reasoning": "",
+      "manager_confidence": "",
+      "scores": {
+        "routing_correctness": 0,
+        "reasoning_clarity": 0,
+        "confidence_appropriateness": 0,
+        "overall_quality": 0
+      },
+      "average_score": 0.0,
+      "passed": false,
+      "evaluator_comments": ""
+    }
+  ],
+  "overall_assessment": {
+    "key_strengths": [],
+    "areas_for_improvement": [],
+    "comparison_to_automated": {
+      "code_based_accuracy": 1.0,
+      "model_based_pass_rate": 0.933,
+      "model_based_avg_score": 0.96,
+      "human_agreement_with_code_based": "",
+      "human_agreement_with_model_based": ""
+    },
+    "evaluator_notes": ""
+  },
+  "metadata": {
+    "evaluation_time_minutes": 0,
+    "notes": "Human evaluation provides gold standard assessment and can catch nuances that automated graders miss."
+  }
+}

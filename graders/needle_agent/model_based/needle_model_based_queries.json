@@ -1,0 +1,263 @@
+{
+  "test_suite_name": "Needle Agent - Model-Based Evaluation",
+  "total_queries": 15,
+  "distribution": {
+    "reused_from_code_based": 8,
+    "new": 7
+  },
+  "evaluation_method": "model_based",
+  "judge_model": "gpt-4o",
+  "pass_threshold": 0.6,
+  "evaluation_criteria": {
+    "factual_accuracy": "Is the retrieved fact correct? (0-1 scale)",
+    "completeness": "Does the answer include all necessary details? (0-1 scale)",
+    "precision": "Is the answer specific and exact (not vague)? (0-1 scale)"
+  },
+  "queries": [
+    {
+      "id": "NEEDLE-MB-001",
+      "query": "What was the total amount of the subrogation recovery?",
+      "expected_answer": "$10,112.63",
+      "source": "Reused from code-based (NEEDLE-CB-009)",
+      "difficulty": "medium",
+      "fact_type": "financial",
+      "evaluation_focus": [
+        "Exact dollar amount retrieved",
+        "No rounding or approximation",
+        "Currency symbol or clear monetary indication"
+      ]
+    },
+    {
+      "id": "NEEDLE-MB-002",
+      "query": "What was the diagnosis code from the medical examination?",
+      "expected_answer": "S13.4XXA",
+      "alternative_answers": ["ICD-10: S13.4XXA", "S13.4XXA (Cervical strain)"],
+      "source": "Reused from code-based (NEEDLE-CB-013)",
+      "difficulty": "hard",
+      "fact_type": "medical_code",
+      "evaluation_focus": [
+        "Exact code format (not just description)",
+        "No confusion with other medical codes",
+        "Proper ICD-10 code structure"
+      ]
+    },
+    {
+      "id": "NEEDLE-MB-003",
+      "query": "How many physical therapy sessions did the patient complete?",
+      "expected_answer": "8",
+      "alternative_answers": ["8 sessions", "eight", "eight sessions"],
+      "source": "Reused from code-based (NEEDLE-CB-012)",
+      "difficulty": "medium",
+      "fact_type": "count",
+      "evaluation_focus": [
+        "Exact count (not 'several' or 'multiple')",
+        "No confusion with scheduled vs completed",
+        "Clear numerical answer"
+      ]
+    },
+    {
+      "id": "NEEDLE-MB-004",
+      "query": "What was the wire transfer confirmation number for the subrogation payment?",
+      "expected_answer": "WTX-44892-SF",
+      "source": "Reused from code-based (NEEDLE-CB-016)",
+      "difficulty": "hard",
+      "fact_type": "identifier",
+      "evaluation_focus": [
+        "Exact identifier with correct format",
+        "No character transposition",
+        "Distinguishes from other transaction numbers"
+      ]
+    },
+    {
+      "id": "NEEDLE-MB-005",
+      "query": "What was the patient's resting heart rate during physical therapy?",
+      "expected_answer": "68 BPM",
+      "source": "Reused from code-based (NEEDLE-CB-004)",
+      "difficulty": "hard",
+      "fact_type": "medical_measurement",
+      "evaluation_focus": [
+        "Exact value (not range)",
+        "Proper unit (BPM)",
+        "Buried detail in PT notes"
+      ]
+    },
+    {
+      "id": "NEEDLE-MB-006",
+      "query": "What was the speed of the at-fault vehicle at impact?",
+      "expected_answer": "38 mph",
+      "alternative_answers": ["38 miles per hour", "approximately 38 mph"],
+      "source": "Reused from code-based (NEEDLE-CB-018)",
+      "difficulty": "medium",
+      "fact_type": "measurement",
+      "evaluation_focus": [
+        "Specific speed value",
+        "Proper unit",
+        "Not confused with other speeds mentioned"
+      ]
+    },
+    {
+      "id": "NEEDLE-MB-007",
+      "query": "What paint code was used for the repairs?",
+      "expected_answer": "NH-731P",
+      "alternative_answers": ["NH-731P (Crystal Black Pearl)", "Crystal Black Pearl (NH-731P)"],
+      "source": "Reused from code-based (NEEDLE-CB-002)",
+      "difficulty": "medium",
+      "fact_type": "code",
+      "evaluation_focus": [
+        "Exact code (not just color name)",
+        "Correct format with hyphen",
+        "Can include color description as context"
+      ]
+    },
+    {
+      "id": "NEEDLE-MB-008",
+      "query": "What was the VIN of the insured vehicle?",
+      "expected_answer": "1HGCV1F16KA123456",
+      "source": "Reused from code-based (NEEDLE-CB-005)",
+      "difficulty": "easy",
+      "fact_type": "identifier",
+      "evaluation_focus": [
+        "Complete 17-character VIN",
+        "No character errors",
+        "Proper alphanumeric format"
+      ]
+    },
+    {
+      "id": "NEEDLE-MB-009",
+      "query": "How much did the insured pay as a deductible?",
+      "expected_answer": "$500",
+      "alternative_answers": ["500", "$500.00"],
+      "source": "New - paraphrased version of CB-020",
+      "difficulty": "easy",
+      "fact_type": "financial",
+      "evaluation_focus": [
+        "Tests if agent handles query paraphrasing",
+        "Exact amount retrieved",
+        "Not confused with other costs"
+      ]
+    },
+    {
+      "id": "NEEDLE-MB-010",
+      "query": "Who was the primary adjuster assigned to this claim, and what was their employee ID?",
+      "expected_answer": "Sarah Mitchell, employee ID ADJ-4521",
+      "alternative_answers": ["Sarah Mitchell (ADJ-4521)", "ADJ-4521 (Sarah Mitchell)"],
+      "source": "New - compound query",
+      "difficulty": "medium",
+      "fact_type": "compound",
+      "evaluation_focus": [
+        "Tests compound query handling",
+        "Both name AND ID required",
+        "No partial credit for just one piece"
+      ]
+    },
+    {
+      "id": "NEEDLE-MB-011",
+      "query": "What was the total cost for parts and labor combined in the repair estimate?",
+      "expected_answer": "$8,847.63",
+      "source": "New - requires calculation/synthesis",
+      "difficulty": "hard",
+      "fact_type": "financial",
+      "evaluation_focus": [
+        "Tests if answer is exact total or calculated",
+        "Distinguishes from parts-only or labor-only",
+        "Complete repair cost"
+      ]
+    },
+    {
+      "id": "NEEDLE-MB-012",
+      "query": "On what date did the vehicle repairs begin?",
+      "expected_answer": "October 22, 2024",
+      "alternative_answers": ["10/22/2024", "2024-10-22", "22 October 2024"],
+      "source": "New",
+      "difficulty": "medium",
+      "fact_type": "date",
+      "evaluation_focus": [
+        "Specific date (not just month)",
+        "Distinguishes repair start from estimate date",
+        "Flexible date format accepted"
+      ]
+    },
+    {
+      "id": "NEEDLE-MB-013",
+      "query": "What was the third-party driver's insurance company?",
+      "expected_answer": "Atlas Insurance Company",
+      "source": "New",
+      "difficulty": "easy",
+      "fact_type": "entity_name",
+      "evaluation_focus": [
+        "Exact company name",
+        "Not confused with insured's insurance",
+        "Complete name (not abbreviated)"
+      ]
+    },
+    {
+      "id": "NEEDLE-MB-014",
+      "query": "How many labor hours were charged for the vehicle repairs?",
+      "expected_answer": "42.5 hours",
+      "alternative_answers": ["42.5", "42.5 hrs"],
+      "source": "Reused from code-based but slightly reworded",
+      "difficulty": "medium",
+      "fact_type": "measurement",
+      "evaluation_focus": [
+        "Exact decimal value",
+        "Not rounded to 42 or 43",
+        "Tests precision in numerical retrieval"
+      ]
+    },
+    {
+      "id": "NEEDLE-MB-015",
+      "query": "What was the exact location of the accident using GPS coordinates?",
+      "expected_answer": "39.7817° N, 89.6501° W",
+      "alternative_answers": ["39.7817°N, 89.6501°W", "39.7817, -89.6501", "Latitude 39.7817, Longitude -89.6501"],
+      "source": "New - paraphrased from code-based",
+      "difficulty": "hard",
+      "fact_type": "coordinates",
+      "evaluation_focus": [
+        "Both latitude and longitude required",
+        "Decimal precision maintained",
+        "Flexible format accepted"
+      ]
+    }
+  ],
+  "metadata": {
+    "created_date": "2025-01-13",
+    "purpose": "Model-based evaluation of Needle Agent factual retrieval using LLM-as-judge",
+    "agent": "needle",
+    "reused_queries": "8 queries from code-based (some reworded for variety)",
+    "new_queries": "7 new queries including compound and edge cases",
+    "fact_types": {
+      "financial": 3,
+      "identifier": 2,
+      "measurement": 3,
+      "medical": 2,
+      "code": 1,
+      "count": 1,
+      "compound": 1,
+      "date": 1,
+      "entity_name": 1,
+      "coordinates": 1
+    },
+    "difficulty_distribution": {
+      "easy": 3,
+      "medium": 7,
+      "hard": 5
+    },
+    "evaluation_approach": {
+      "judge": "LLM (gpt-4o)",
+      "criteria": [
+        "Factual Accuracy (0-1): Is the fact correct?",
+        "Completeness (0-1): All necessary details included?",
+        "Precision (0-1): Specific and exact (not vague)?"
+      ],
+      "overall_score": "Average of 3 criteria",
+      "pass_threshold": 0.6
+    },
+    "notes": [
+      "Queries test various aspects of factual retrieval",
+      "Includes compound queries (multiple facts in one question)",
+      "Tests paraphrasing tolerance (same fact, different wording)",
+      "Some queries require distinguishing similar facts",
+      "Judge evaluates semantic equivalence (not just exact string match)"
+    ]
+  }
+}

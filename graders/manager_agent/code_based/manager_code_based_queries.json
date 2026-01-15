@@ -1,0 +1,189 @@
+{
+  "test_suite_name": "Manager Agent - Code-Based Evaluation",
+  "total_queries": 20,
+  "distribution": {
+    "needle": 8,
+    "summary": 8,
+    "memory": 4
+  },
+  "evaluation_method": "code_based",
+  "primary_check": "Correct agent routing (agent_used == expected_agent)",
+  "queries": [
+    {
+      "id": "MGR-CB-001",
+      "query": "What was the exact odometer reading?",
+      "expected_agent": "needle",
+      "category": "needle",
+      "difficulty": "easy",
+      "rationale": "Asks for specific factual number - clear needle query"
+    },
+    {
+      "id": "MGR-CB-002",
+      "query": "What paint code was used for the repairs?",
+      "expected_agent": "needle",
+      "category": "needle",
+      "difficulty": "medium",
+      "rationale": "Requests specific paint code (NH-731P) - needle query"
+    },
+    {
+      "id": "MGR-CB-003",
+      "query": "What is the witness David Thompson's address?",
+      "expected_agent": "needle",
+      "category": "needle",
+      "difficulty": "medium",
+      "rationale": "Asks for exact address - specific fact retrieval"
+    },
+    {
+      "id": "MGR-CB-004",
+      "query": "What was the patient's resting heart rate during physical therapy?",
+      "expected_agent": "needle",
+      "category": "needle",
+      "difficulty": "hard",
+      "rationale": "Buried specific medical measurement (68 BPM) - needle query"
+    },
+    {
+      "id": "MGR-CB-005",
+      "query": "What was the VIN of the insured vehicle?",
+      "expected_agent": "needle",
+      "category": "needle",
+      "difficulty": "easy",
+      "rationale": "Asks for exact VIN number - clear needle query"
+    },
+    {
+      "id": "MGR-CB-006",
+      "query": "What was the claim number?",
+      "expected_agent": "needle",
+      "category": "needle",
+      "difficulty": "easy",
+      "rationale": "Requests specific claim identifier - needle query"
+    },
+    {
+      "id": "MGR-CB-007",
+      "query": "What was the license plate of the at-fault driver's vehicle?",
+      "expected_agent": "needle",
+      "category": "needle",
+      "difficulty": "medium",
+      "rationale": "Asks for specific license plate (XYZ-8834) - needle query"
+    },
+    {
+      "id": "MGR-CB-008",
+      "query": "What was the GPS coordinate of the accident location?",
+      "expected_agent": "needle",
+      "category": "needle",
+      "difficulty": "medium",
+      "rationale": "Requests exact GPS coordinates - specific factual data"
+    },
+    {
+      "id": "MGR-CB-009",
+      "query": "Summarize this insurance claim",
+      "expected_agent": "summary",
+      "category": "summary",
+      "difficulty": "easy",
+      "rationale": "Explicit 'summarize' keyword - clear summary query"
+    },
+    {
+      "id": "MGR-CB-010",
+      "query": "What was the timeline of major events?",
+      "expected_agent": "summary",
+      "category": "summary",
+      "difficulty": "medium",
+      "rationale": "'Timeline' keyword indicates overview needed - summary query"
+    },
+    {
+      "id": "MGR-CB-011",
+      "query": "What was the final outcome of the claim?",
+      "expected_agent": "summary",
+      "category": "summary",
+      "difficulty": "easy",
+      "rationale": "'Outcome' keyword - asks for high-level conclusion"
+    },
+    {
+      "id": "MGR-CB-012",
+      "query": "Who were the main parties involved in this claim?",
+      "expected_agent": "summary",
+      "category": "summary",
+      "difficulty": "medium",
+      "rationale": "Asks for overview of key entities - summary query"
+    },
+    {
+      "id": "MGR-CB-013",
+      "query": "Explain what led to the claim and how it was handled",
+      "expected_agent": "summary",
+      "category": "summary",
+      "difficulty": "medium",
+      "rationale": "Narrative explanation request - requires summary approach"
+    },
+    {
+      "id": "MGR-CB-014",
+      "query": "Give me an overview of the repair process",
+      "expected_agent": "summary",
+      "category": "summary",
+      "difficulty": "medium",
+      "rationale": "'Overview' keyword - summary query"
+    },
+    {
+      "id": "MGR-CB-015",
+      "query": "Describe the sequence of events from accident to claim closure",
+      "expected_agent": "summary",
+      "category": "summary",
+      "difficulty": "medium",
+      "rationale": "'Sequence of events' indicates chronological overview - summary"
+    },
+    {
+      "id": "MGR-CB-016",
+      "query": "What were the key milestones in this claim?",
+      "expected_agent": "summary",
+      "category": "summary",
+      "difficulty": "medium",
+      "rationale": "Asks for high-level milestones - summary query"
+    },
+    {
+      "id": "MGR-CB-017",
+      "query": "Remember this claim as high-priority",
+      "expected_agent": "memory_tool",
+      "category": "memory",
+      "difficulty": "easy",
+      "rationale": "'Remember' keyword - clear memory storage operation"
+    },
+    {
+      "id": "MGR-CB-018",
+      "query": "Mark this claim for follow-up on the deductible refund",
+      "expected_agent": "memory_tool",
+      "category": "memory",
+      "difficulty": "easy",
+      "rationale": "'Mark' keyword - memory storage with specific note"
+    },
+    {
+      "id": "MGR-CB-019",
+      "query": "What did I save about this claim?",
+      "expected_agent": "memory_tool",
+      "category": "memory",
+      "difficulty": "medium",
+      "rationale": "Retrieval query - asks for previously stored notes"
+    },
+    {
+      "id": "MGR-CB-020",
+      "query": "Delete all my saved notes for this claim",
+      "expected_agent": "memory_tool",
+      "category": "memory",
+      "difficulty": "easy",
+      "rationale": "'Delete' keyword - memory deletion operation"
+    }
+  ],
+  "metadata": {
+    "created_date": "2025-01-12",
+    "purpose": "Code-based evaluation of Manager Agent routing accuracy",
+    "evaluation_criteria": {
+      "primary": "agent_used matches expected_agent",
+      "pass_condition": "Exact match required",
+      "scoring": "Binary (Pass/Fail per query)"
+    },
+    "notes": [
+      "Distribution: 40% Needle (8), 40% Summary (8), 20% Memory (4)",
+      "Queries designed to test clear routing decisions",
+      "Memory queries use explicit keywords: remember, mark, save, delete",
+      "Needle queries focus on specific facts, numbers, dates, codes",
+      "Summary queries use keywords: summarize, timeline, outcome, overview, sequence"
+    ]
+  }
+}

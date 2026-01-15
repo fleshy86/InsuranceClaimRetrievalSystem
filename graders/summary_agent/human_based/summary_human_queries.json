@@ -1,0 +1,111 @@
+{
+  "test_suite_name": "Summary Agent - Human Evaluation",
+  "total_queries": 5,
+  "distribution": {
+    "reused": 3,
+    "new": 2
+  },
+  "evaluation_method": "human",
+  "evaluator": "Manual review by domain expert",
+  "queries": [
+    {
+      "id": "SUMMARY-HUMAN-001",
+      "query": "Summarize this insurance claim",
+      "source": "Reused from SUMMARY-MB-001 (model-based)",
+      "difficulty": "easy",
+      "query_type": "comprehensive_summary",
+      "rationale": "BASELINE CHECK: Tests basic summary capability. Should cover all major aspects: accident, damage, repairs, medical, resolution. This is the most straightforward summary request.",
+      "evaluation_focus": [
+        "Does it cover the main story arc (accident → assessment → repair → resolution)?",
+        "Are key facts included (dates, parties, costs)?",
+        "Is it at an appropriate level of detail for a general summary?",
+        "Would this answer satisfy someone asking for a quick overview?"
+      ]
+    },
+    {
+      "id": "SUMMARY-HUMAN-002",
+      "query": "What made this claim successful?",
+      "source": "Reused from SUMMARY-MB-013 (model-based)",
+      "difficulty": "hard",
+      "query_type": "analytical_summary",
+      "rationale": "ANALYTICAL QUERY: Tests if agent can provide insight, not just facts. Requires understanding WHY things went well (clear liability, good documentation, cooperation). Tests analytical capability.",
+      "evaluation_focus": [
+        "Does it identify success factors (not just describe events)?",
+        "Shows understanding of claim process?",
+        "Provides insight rather than just chronology?",
+        "Demonstrates analytical thinking?"
+      ]
+    },
+    {
+      "id": "SUMMARY-HUMAN-003",
+      "query": "Give me a brief summary - just the essential facts",
+      "source": "Reused from SUMMARY-MB-015 (model-based)",
+      "difficulty": "medium",
+      "query_type": "concise_summary",
+      "rationale": "CONCISENESS TEST: User explicitly asks for 'brief' and 'essential facts only'. Tests if agent can be appropriately concise without being too verbose. Challenges the agent to prioritize.",
+      "evaluation_focus": [
+        "Is it actually brief (not a long narrative)?",
+        "Includes only truly essential facts?",
+        "Omits unnecessary details?",
+        "Demonstrates appropriate prioritization?"
+      ]
+    },
+    {
+      "id": "SUMMARY-HUMAN-004",
+      "query": "How did this claim go from start to finish, and what were the main challenges?",
+      "source": "New - designed for human evaluation",
+      "difficulty": "hard",
+      "query_type": "narrative_with_analysis",
+      "rationale": "NEW COMPOUND QUERY: Two-part question requiring both chronological narrative AND identification of challenges. Tests if agent handles compound queries well and can synthesize both descriptive and analytical content.",
+      "evaluation_focus": [
+        "Does it provide chronological flow (start → finish)?",
+        "Does it also identify challenges/problems?",
+        "Are both parts of the query addressed?",
+        "Is the synthesis coherent (not just two separate answers)?"
+      ]
+    },
+    {
+      "id": "SUMMARY-HUMAN-005",
+      "query": "If you had to explain this claim to someone in 30 seconds, what would you say?",
+      "source": "New - designed for human evaluation",
+      "difficulty": "hard",
+      "query_type": "extreme_conciseness",
+      "rationale": "NEW EDGE CASE: Tests extreme conciseness. '30 seconds' constraint forces ultra-brief response. Tests if agent can identify THE most important points and communicate them efficiently. Real-world scenario (elevator pitch).",
+      "evaluation_focus": [
+        "Is it very short (appropriate for 30 seconds)?",
+        "Captures the core story despite brevity?",
+        "Prioritizes correctly (most important info first)?",
+        "Would actually work as a 30-second explanation?"
+      ]
+    }
+  ],
+  "metadata": {
+    "created_date": "2025-01-14",
+    "purpose": "Human evaluation of Summary Agent's overview and synthesis quality",
+    "reused_queries": [
+      "SUMMARY-HUMAN-001: From model-based (basic comprehensive summary)",
+      "SUMMARY-HUMAN-002: From model-based (analytical query)",
+      "SUMMARY-HUMAN-003: From model-based (conciseness test)"
+    ],
+    "new_queries": [
+      "SUMMARY-HUMAN-004: Compound query (narrative + challenges)",
+      "SUMMARY-HUMAN-005: Extreme conciseness test (30-second pitch)"
+    ],
+    "evaluation_approach": {
+      "method": "Manual review by human expert",
+      "rubric": "5-point scale per criterion",
+      "criteria": [
+        "Comprehensiveness",
+        "Accuracy",
+        "Coherence",
+        "Conciseness"
+      ]
+    },
+    "notes": [
+      "Queries test different summary capabilities and difficulty levels",
+      "Mix of straightforward and analytical summaries",
+      "Focus on edge cases where human judgment is valuable",
+      "2 new queries designed for nuanced evaluation"
+    ]
+  }
+}
